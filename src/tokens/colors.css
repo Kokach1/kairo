@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Kairo colour tokens
+   Load this file at the app root, before any component styles.
+   Never write a raw hex outside this file.
+   Ratios quoted in comments are WCAG 2.2 measured against the stated partner.
+   ========================================================================== */
+
+:root {
+  /* --- Green ramp ------------------------------------------------------- */
+
+  /* Deepest green. Hero scrims, the darkest band on a page. */
+  --kairo-green-900: #0a2418;   /* white on this: 16.43:1 AAA */
+
+  /* Primary brand green. Primary buttons, footer, stat bands. */
+  --kairo-green-800: #0f3a28;   /* white on this: 12.68:1 AAA */
+
+  /* Primary hover and pressed. One step lighter than the primary. */
+  --kairo-green-700: #16553a;   /* white on this: 8.77:1 AAA */
+
+  /* Accent. Links, eyebrows, small caps labels, focus on light surfaces. */
+  --kairo-green-600: #1e6b49;   /* white on this: 6.45:1 AA; on white: 6.45:1 AA */
+
+  /* Bright accent. Non-text only: icons, rules, chart marks, hover borders. */
+  --kairo-green-500: #2e8b62;   /* on white: 4.21:1, large text and UI only */
+
+  /* Surface tint. Tinted cards, tag fills, table stripes, disabled fields. */
+  --kairo-green-100: #e4ede4;   /* ink on this: 15.02:1 AAA */
+
+  /* Page surface. The default page background. */
+  --kairo-green-050: #f1f5ef;   /* ink on this: 16.32:1 AAA */
+
+  /* --- Neutrals --------------------------------------------------------- */
+
+  /* Body and heading text. A green-black, deliberately not #000. */
+  --kairo-ink: #121815;         /* on white: 17.99:1 AAA */
+
+  /* Secondary text: captions, metadata rows, hints, small print. */
+  --kairo-ink-muted: #57665c;   /* on white: 6.07:1 AA; on green-050: 5.50:1 */
+
+  /* Hairlines: field borders, card borders, dividers, table rules. */
+  --kairo-line: #d6ded3;
+
+  /* White. Cards on a tinted page, fields, the header once scrolled. */
+  --kairo-white: #ffffff;
+
+  /* Off-white. Warm neutral, never green-tinted. */
+  --kairo-offwhite: #fafbf6;
+
+  /* --- Semantic aliases -------------------------------------------------
+     Components reference these, not the ramp, so a re-theme is one edit. */
+
+  --kairo-bg: var(--kairo-green-050);          /* page background */
+  --kairo-bg-alt: var(--kairo-offwhite);       /* alternating band */
+  --kairo-surface: var(--kairo-white);         /* card and field surface */
+  --kairo-surface-tint: var(--kairo-green-100);/* tinted card */
+  --kairo-text: var(--kairo-ink);
+  --kairo-text-muted: var(--kairo-ink-muted);
+  --kairo-text-placeholder: rgba(87, 102, 92, 0.7);
+  --kairo-border: var(--kairo-line);
+  --kairo-border-strong: var(--kairo-green-600);
+  --kairo-accent: var(--kairo-green-600);      /* text-level accent */
+  --kairo-accent-bright: var(--kairo-green-500);/* non-text accent */
+
+  /* Buttons */
+  --kairo-btn-primary-bg: var(--kairo-green-800);
+  --kairo-btn-primary-bg-hover: var(--kairo-green-700);
+  --kairo-btn-primary-text: var(--kairo-white);
+  --kairo-btn-secondary-border: var(--kairo-green-800);
+  --kairo-btn-secondary-text: var(--kairo-green-800);
+  --kairo-btn-secondary-bg-hover: var(--kairo-green-100);
+
+  /* Inverted bands (hero, stats, footer, call to action) */
+  --kairo-inverse-bg: var(--kairo-green-800);
+  --kairo-inverse-bg-deep: var(--kairo-green-900);
+  --kairo-inverse-text: var(--kairo-white);
+  --kairo-inverse-text-muted: rgba(255, 255, 255, 0.72); /* 7.36:1 on green-800, 9.03:1 on green-900 */
+  --kairo-inverse-text-subtle: rgba(255, 255, 255, 0.55);
+  --kairo-inverse-text-soft: rgba(255, 255, 255, 0.9);
+  --kairo-inverse-lead: rgba(255, 255, 255, 0.86);
+  --kairo-inverse-divider: rgba(255, 255, 255, 0.14);
+  --kairo-inverse-border: rgba(255, 255, 255, 0.22);
+  --kairo-inverse-rule: rgba(255, 255, 255, 0.4);
+  --kairo-inverse-cue: rgba(255, 255, 255, 0.65);
+
+  /* Overlays and rings */
+  --kairo-backdrop: rgba(10, 36, 24, 0.45);
+  --kairo-ring-accent: rgba(30, 107, 73, 0.18);
+  --kairo-ring-error: rgba(163, 35, 27, 0.18);
+
+  /* Focus. Two values so the ring clears 3:1 on either surface. */
+  --kairo-focus-on-light: var(--kairo-green-600);
+  --kairo-focus-on-dark: var(--kairo-white);
+
+  /* Media scrims. Stacked over a media slot, darkest at the text edge. */
+  --kairo-scrim-strong: linear-gradient(0deg, rgba(10, 36, 24, 0.86) 0%, rgba(10, 36, 24, 0.20) 55%, rgba(10, 36, 24, 0) 100%);
+  --kairo-scrim-side: linear-gradient(90deg, rgba(10, 36, 24, 0.78) 0%, rgba(10, 36, 24, 0.35) 45%, rgba(10, 36, 24, 0.02) 70%);
+  --kairo-scrim-handoff: linear-gradient(180deg, rgba(10, 36, 24, 0) 0%, rgba(10, 36, 24, 0.45) 100%);
+
+  /* Feedback. Kept out of the brand ramp so it never reads as decoration. */
+  --kairo-error: #a3231b;        /* on white: 7.46:1 */
+  --kairo-error-surface: #fbeceb;
+  --kairo-error-inverse: #ffb4ae;/* on green-900: > 10:1 AAA */
+  --kairo-success: var(--kairo-green-700);
+}

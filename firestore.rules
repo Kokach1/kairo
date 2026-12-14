@@ -1,0 +1,60 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Enquiries: append-only create with strict field allowlist.
+    // Rejects unexpected fields (such as passport or ID upload attempts) per R48.
+    match /enquiries/{enquiryId} {
+      allow read, update, delete: if false;
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          'name',
+          'phone',
+          'email',
+          'destination',
+          'travel_dates',
+          'travel_period',
+          'adults',
+          'children',
+          'budget',
+          'message',
+          'form_name',
+          'page_path',
+          'referrer',
+          'utm_source',
+          'utm_medium',
+          'utm_campaign',
+          'trip_slug',
+          'created_at'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 6
+        && request.resource.data.phone.size() <= 30
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && request.resource.data.email.size() <= 160
+        && request.resource.data.destination is string
+        && request.resource.data.destination in ['Kerala', 'Tamil Nadu', 'Not sure yet']
+        && request.resource.data.form_name is string
+        && request.resource.data.form_name in ['single-step', 'wizard', 'trip-enquiry'];
+    }
+
+    // Footer updates signup: append-only email collection.
+    match /newsletter_subscribers/{subscriberId} {
+      allow read, update, delete: if false;
+      allow create: if
+        request.resource.data.keys().hasOnly(['email', 'page_path', 'created_at'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && request.resource.data.email.size() <= 160;
+    }
+
+    // Deny all other collections by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

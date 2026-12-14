@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Kairo motion tokens
+   Every animation in the build reads its duration and easing from here.
+   The values are the ones measured in the reference behaviour, rounded to
+   a shared set so the whole site feels like one system.
+   ========================================================================== */
+
+:root {
+  /* --- Durations --------------------------------------------------------
+     Named by intent, not by number, so a component says what it is doing. */
+  --kairo-dur-instant: 100ms;  /* state flips that must not feel animated */
+  --kairo-dur-fast: 150ms;     /* hover on a small control */
+  --kairo-dur-quick: 200ms;    /* icon swap, checkbox tick */
+  --kairo-dur-nav-reveal: 250ms; /* section nav appear */
+  --kairo-dur-base: 300ms;     /* the default: buttons, links, small panels */
+  --kairo-dur-panel-col: 320ms;/* mega menu second column expand */
+  --kairo-dur-slow: 400ms;     /* header background, dropdown backdrop */
+  --kairo-dur-slower: 600ms;   /* mega menu panel, overlay open */
+  --kairo-dur-fade: 700ms;     /* fade reveal */
+  --kairo-dur-hero-word: 800ms;/* hero word stagger */
+  --kairo-dur-reveal: 900ms;   /* clip and curtain reveals */
+  --kairo-dur-word: 1000ms;    /* display word reveal */
+  --kairo-dur-page: 1200ms;    /* page transition wipe & hero settle */
+  --kairo-dur-count: 1500ms;   /* the counting numbers, per counter */
+  --kairo-dur-reveal-long: 1600ms; /* heading reveals with a blur */
+
+  /* --- Stagger --------------------------------------------------------- */
+  --kairo-stagger-tight: 20ms;   /* characters inside one word */
+  --kairo-stagger-base: 100ms;   /* items in a grid, words in a headline */
+  --kairo-stagger-wide: 150ms;   /* cards in a row, list items */
+  --kairo-stagger-word: 200ms;   /* display headline word stagger */
+  --kairo-stagger-loose: 300ms;  /* between separate counters or blocks */
+
+  /* --- Easings ---------------------------------------------------------
+     Four curves cover the site. Do not add a fifth without a reason. */
+
+  /* Standard, for anything that starts and ends on screen. */
+  --kairo-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Out-expo. Fast away, long settle. The reveal curve: headings, fades. */
+  --kairo-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Out-quart. Softer settle. Curtains, clips, images scaling to rest. */
+  --kairo-ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* In-out-expo. Panels that travel a long way: mega menus, page wipes. */
+  --kairo-ease-in-out-expo: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Linear. Only for scroll-scrubbed motion, where the scroll is the clock. */
+  --kairo-ease-linear: linear;
+
+  /* --- Distances ------------------------------------------------------- */
+  --kairo-lift: 40px;    /* the standard reveal offset for a block */
+  --kairo-lift-sm: 16px; /* a tighter offset for small items */
+  --kairo-blur-in: 20px; /* starting blur for a heading reveal */
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   Every animation in this kit has a no-motion end state. When the user asks
+   for less motion, jump to that state and keep the page fully readable.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --kairo-dur-instant: 0ms;
+    --kairo-dur-fast: 0ms;
+    --kairo-dur-quick: 0ms;
+    --kairo-dur-nav-reveal: 0ms;
+    --kairo-dur-base: 0ms;
+    --kairo-dur-panel-col: 0ms;
+    --kairo-dur-slow: 0ms;
+    --kairo-dur-slower: 0ms;
+    --kairo-dur-fade: 0ms;
+    --kairo-dur-hero-word: 0ms;
+    --kairo-dur-reveal: 0ms;
+    --kairo-dur-word: 0ms;
+    --kairo-dur-reveal-long: 0ms;
+    --kairo-dur-page: 0ms;
+    --kairo-lift: 0px;
+    --kairo-lift-sm: 0px;
+    --kairo-blur-in: 0px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Never animate anything on the scroll thread. */
+.k-no-scroll-animation { will-change: auto; }

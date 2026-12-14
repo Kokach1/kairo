@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Kairo spacing, layout, radii and shadow tokens
+   The spacing scale is a 4px base. Every gap, padding and margin in the
+   build comes from this ramp, so vertical rhythm stays consistent.
+   ========================================================================== */
+
+:root {
+  /* --- Space ramp -------------------------------------------------------
+     4px base. Steps double at the top so large sections stay proportionate. */
+  --kairo-space-0: 0;
+  --kairo-space-1: 0.25rem;   /*  4px  hairline gaps, icon to label */
+  --kairo-space-2: 0.5rem;    /*  8px  inside a tag, badge padding */
+  --kairo-space-3: 0.75rem;   /* 12px  label to field, tight stacks */
+  --kairo-space-4: 1rem;      /* 16px  field padding, small gaps */
+  --kairo-space-5: 1.5rem;    /* 24px  card padding, grid gap on mobile */
+  --kairo-space-6: 2rem;      /* 32px  card padding on desktop */
+  --kairo-space-7: 3rem;      /* 48px  block gaps */
+  --kairo-space-8: 4rem;      /* 64px  section padding on mobile */
+  --kairo-space-9: 6rem;      /* 96px  section padding on tablet */
+  --kairo-space-10: 8rem;     /* 128px section padding on desktop */
+  --kairo-space-11: 10rem;    /* 160px hero breathing room, editorial gaps */
+
+  /* --- Page rhythm ------------------------------------------------------
+     Grows with the viewport instead of stepping at breakpoints, so a
+     1024px laptop does not get a phone's gutter. */
+  --kairo-gutter: clamp(1.25rem, 5vw, 4rem);        /* 20px to 64px */
+  --kairo-section-y: clamp(4rem, 7vw, 8rem);        /* 64px to 128px */
+  --kairo-section-y-tight: clamp(2.5rem, 4vw, 4rem);/* 40px to 64px */
+  --kairo-block-gap: clamp(1.5rem, 2.5vw, 3rem);
+
+  /* --- Layout ----------------------------------------------------------- */
+  --kairo-max-width: 1200px;      /* content column */
+  --kairo-max-width-wide: 1440px; /* full-bleed sections that still hold a grid */
+  --kairo-grid-columns: 12;
+  --kairo-grid-gap: clamp(1rem, 2vw, 1.5rem);
+  --kairo-header-height: 4.5rem;  /* 72px. Scroll behaviour reads this value */
+  --kairo-header-height-mobile: 3.75rem;
+
+  /* --- Radii -----------------------------------------------------------
+     Soft, not pill. Cards and buttons share one radius so the page reads calm. */
+  --kairo-radius-xs: 2px;    /* tags, badges, inline chips */
+  --kairo-radius-sm: 4px;    /* small buttons, inputs at compact density */
+  --kairo-radius-md: 6px;    /* default: buttons, cards, fields, images */
+  --kairo-radius-lg: 12px;   /* modals, large panels */
+  --kairo-radius-xl: 20px;   /* the one oversized panel per page, if any */
+  --kairo-radius-full: 999px;/* circular icon buttons, count pills */
+
+  /* --- Borders ---------------------------------------------------------- */
+  --kairo-border-width: 1px;
+  --kairo-border-width-strong: 2px;
+
+  /* --- Shadows ----------------------------------------------------------
+     Green-tinted, never grey. Four steps, each one a real elevation,
+     so do not invent a fifth. */
+  --kairo-shadow-xs: 0 1px 2px rgba(10, 36, 24, 0.06);
+  --kairo-shadow-sm: 0 2px 8px rgba(10, 36, 24, 0.07);
+  --kairo-shadow-md: 0 8px 24px rgba(10, 36, 24, 0.10);
+  --kairo-shadow-lg: 0 20px 48px rgba(10, 36, 24, 0.14);
+  --kairo-shadow-focus: 0 0 0 2px var(--kairo-focus-on-light), 0 0 0 4px rgba(255, 255, 255, 0.9);
+
+  /* --- Z index ---------------------------------------------------------- */
+  --kairo-z-base: 1;
+  --kairo-z-sticky: 100;   /* sticky trip summary inside a detail page */
+  --kairo-z-header: 200;   /* the site header */
+  --kairo-z-overlay: 300;  /* mega menu panel and its backdrop */
+  --kairo-z-modal: 400;    /* enquiry modal, booking modal */
+  --kairo-z-toast: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Layout primitives
+   -------------------------------------------------------------------------- */
+
+.k-container {
+  width: 100%;
+  max-width: var(--kairo-max-width);
+  margin-inline: auto;
+  padding-inline: var(--kairo-gutter);
+}
+
+.k-container-wide {
+  width: 100%;
+  max-width: var(--kairo-max-width-wide);
+  margin-inline: auto;
+  padding-inline: var(--kairo-gutter);
+}
+
+/* A section carries its own vertical rhythm. Full-bleed sections keep the
+   padding and drop the max width. */
+.k-section {
+  padding-block: var(--kairo-section-y);
+}
+
+.k-section-tight {
+  padding-block: var(--kairo-section-y-tight);
+}
+
+.k-section-inverse {
+  background: var(--kairo-inverse-bg);
+  color: var(--kairo-inverse-text);
+}
+
+/* 12 column grid. Children opt in with .k-col-* or the Tailwind spans. */
+.k-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--kairo-grid-columns), minmax(0, 1fr));
+  gap: var(--kairo-grid-gap);
+}
+
+.k-stack > * + * { margin-top: var(--kairo-space-4); }
+.k-stack-lg > * + * { margin-top: var(--kairo-space-6); }
+.k-cluster { display: flex; flex-wrap: wrap; gap: var(--kairo-space-3); align-items: center; }
+
+@media (max-width: 767px) {
+  :root {
+    --kairo-header-height: 3.75rem;
+  }
+}

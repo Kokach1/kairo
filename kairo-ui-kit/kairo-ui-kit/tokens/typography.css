@@ -1,0 +1,196 @@
+/* ==========================================================================
+   Kairo type tokens
+   Pairing A (default): Archivo + Roboto Condensed.
+   Swap the two families in the :root block for Pairing B, see typography.md.
+   ========================================================================== */
+
+/* Load in index.html with preconnect, not with @import:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@200..800&family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+*/
+
+:root {
+  /* Families */
+  --kairo-font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --kairo-font-text: "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+
+  /* Weights */
+  --kairo-weight-thin: 200;    /* section headings at 28px and up */
+  --kairo-weight-light: 300;   /* lead paragraphs */
+  --kairo-weight-regular: 400; /* body copy */
+  --kairo-weight-medium: 500;  /* navigation */
+  --kairo-weight-semibold: 600;/* headings 3 and 4, buttons, eyebrows */
+  --kairo-weight-black: 800;   /* display lines only */
+
+  /* Fluid size ramp. Each min is what a 375px phone gets, each max is what
+     a 1440px desktop gets, and the middle term keeps the step even between. */
+  --kairo-text-display-xl: clamp(3rem, 8vw, 7rem);
+  --kairo-text-display-l: clamp(2.5rem, 5vw, 4.5rem);
+  --kairo-text-h2: clamp(1.75rem, 3vw, 3rem);
+  --kairo-text-h3: 1.375rem;
+  --kairo-text-h4: 1.125rem;
+  --kairo-text-stat: clamp(3rem, 6vw, 5.5rem);
+  --kairo-text-lead: 1.375rem;
+  --kairo-text-body-lg: 1.25rem;
+  --kairo-text-body: 1.0625rem;   /* 17px. Option B uses 1rem */
+  --kairo-text-small: 0.9375rem;
+  --kairo-text-caption: 0.8125rem;
+  --kairo-text-eyebrow: 0.75rem;
+  --kairo-text-button: 0.9375rem;
+  --kairo-text-nav: 0.9375rem;
+
+  /* Line heights */
+  --kairo-leading-display: 0.95;
+  --kairo-leading-display-l: 1;
+  --kairo-leading-heading: 1.15;
+  --kairo-leading-heading-3: 1.3;
+  --kairo-leading-lead: 1.55;
+  --kairo-leading-body: 1.65;
+  --kairo-leading-small: 1.55;
+  --kairo-leading-caption: 1.45;
+  --kairo-leading-none: 1;
+
+  /* Tracking. Negative pulls display lines together, positive opens labels. */
+  --kairo-tracking-display: -0.03em;
+  --kairo-tracking-display-l: -0.025em;
+  --kairo-tracking-heading: -0.02em;
+  --kairo-tracking-heading-3: -0.01em;
+  --kairo-tracking-body: 0;
+  --kairo-tracking-eyebrow: 0.14em;
+  --kairo-tracking-button: 0.02em;
+  --kairo-tracking-caption: 0.01em;
+
+  /* Measures */
+  --kairo-measure-body: 34em;      /* about 68 characters */
+  --kairo-measure-lead: 30em;
+  --kairo-measure-display: 14ch;   /* Display XL, characters per line */
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+body {
+  font-family: var(--kairo-font-text);
+  font-size: var(--kairo-text-body);
+  line-height: var(--kairo-leading-body);
+  font-weight: var(--kairo-weight-regular);
+  color: var(--kairo-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* --------------------------------------------------------------------------
+   Headings. The display face carries every heading, eyebrow and button.
+   -------------------------------------------------------------------------- */
+
+.k-display-xl,
+.k-display-l,
+.k-h2,
+.k-h3,
+.k-h4,
+.k-eyebrow,
+.k-button-label,
+.k-nav-link {
+  font-family: var(--kairo-font-display);
+}
+
+.k-display-xl {
+  font-size: var(--kairo-text-display-xl);
+  line-height: var(--kairo-leading-display);
+  font-weight: var(--kairo-weight-black);
+  letter-spacing: var(--kairo-tracking-display);
+  max-width: 12ch;
+}
+
+.k-display-l {
+  font-size: var(--kairo-text-display-l);
+  line-height: var(--kairo-leading-display-l);
+  font-weight: var(--kairo-weight-black);
+  letter-spacing: var(--kairo-tracking-display-l);
+  max-width: 18ch;
+}
+
+.k-h2 {
+  font-size: var(--kairo-text-h2);
+  line-height: var(--kairo-leading-heading);
+  font-weight: var(--kairo-weight-thin);
+  letter-spacing: var(--kairo-tracking-heading);
+  max-width: 22ch;
+}
+
+.k-h3 {
+  font-size: var(--kairo-text-h3);
+  line-height: var(--kairo-leading-heading-3);
+  font-weight: var(--kairo-weight-semibold);
+  letter-spacing: var(--kairo-tracking-heading-3);
+}
+
+.k-h4 {
+  font-size: var(--kairo-text-h4);
+  line-height: 1.35;
+  font-weight: var(--kairo-weight-semibold);
+  letter-spacing: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Body text
+   -------------------------------------------------------------------------- */
+
+.k-lead {
+  font-size: var(--kairo-text-lead);
+  line-height: var(--kairo-leading-lead);
+  font-weight: var(--kairo-weight-light);
+  letter-spacing: -0.01em;
+  max-width: var(--kairo-measure-lead);
+}
+
+.k-body { max-width: var(--kairo-measure-body); }
+.k-body-lg { font-size: var(--kairo-text-body-lg); line-height: 1.6; max-width: var(--kairo-measure-body); }
+.k-small { font-size: var(--kairo-text-small); line-height: var(--kairo-leading-small); color: var(--kairo-text-muted); }
+.k-caption { font-size: var(--kairo-text-caption); line-height: var(--kairo-leading-caption); letter-spacing: var(--kairo-tracking-caption); color: var(--kairo-text-muted); }
+
+/* --------------------------------------------------------------------------
+   Labels
+   -------------------------------------------------------------------------- */
+
+.k-eyebrow {
+  font-size: var(--kairo-text-eyebrow);
+  line-height: var(--kairo-leading-none);
+  font-weight: var(--kairo-weight-semibold);
+  letter-spacing: var(--kairo-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--kairo-accent);
+}
+
+.k-stat-number {
+  font-family: var(--kairo-font-display);
+  font-size: var(--kairo-text-stat);
+  line-height: 1;
+  font-weight: var(--kairo-weight-black);
+  letter-spacing: var(--kairo-tracking-display);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.k-button-label {
+  font-size: var(--kairo-text-button);
+  font-weight: var(--kairo-weight-semibold);
+  letter-spacing: var(--kairo-tracking-button);
+  line-height: 1;
+}
+
+.k-nav-link {
+  font-size: var(--kairo-text-nav);
+  font-weight: var(--kairo-weight-medium);
+  letter-spacing: 0;
+}
+
+/* Inverted contexts: white type on green-800 or green-900. */
+.k-on-dark { color: var(--kairo-inverse-text); }
+.k-on-dark .k-eyebrow,
+.k-eyebrow.k-on-dark { color: var(--kairo-white); }
+.k-on-dark .k-body,
+.k-on-dark .k-body-lg,
+.k-on-dark .k-lead { color: var(--kairo-inverse-text-muted); }
