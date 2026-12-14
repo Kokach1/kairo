@@ -6,12 +6,21 @@ import { ArrowDown, ArrowLeft } from "lucide-react";
 import { ImageAsset } from "@/content/types";
 import { ResponsivePicture } from "@/components/ui/ResponsivePicture";
 
+export interface HeroFloatingPanel {
+  id: string;
+  image: ImageAsset;
+  slotClass: string;
+  parallaxSpeed: number;
+  staggerIndex: number;
+}
+
 interface HeroFullBleedProps {
   eyebrow: string;
   headline: string;
   lead?: string;
   image: ImageAsset;
   mobileImage?: ImageAsset;
+  floatingPanels?: HeroFloatingPanel[];
   variant?: "home" | "detail";
   backLink?: { href: string; label: string };
   scrollTargetId?: string;
@@ -23,6 +32,7 @@ export function HeroFullBleed({
   lead,
   image,
   mobileImage,
+  floatingPanels,
   variant = "home",
   backLink,
   scrollTargetId = "after-hero",
@@ -41,7 +51,7 @@ export function HeroFullBleed({
       data-kairo-hero="true"
       className={`k-hero k-on-dark ${variant === "home" ? "k-hero--home" : "k-hero--detail"}`}
     >
-      {/* Media slot with load settle and desktop parallax wrapper */}
+      {/* Background media slot with load settle and desktop parallax */}
       <div className="k-hero__media-wrap" aria-hidden="true">
         <div className="k-hero__media-parallax" data-parallax="24">
           <ResponsivePicture
@@ -54,6 +64,31 @@ export function HeroFullBleed({
           />
         </div>
       </div>
+
+      {/* Desktop Multi-Panel Theatrical Layer (02-hero-fullbleed.md variant) */}
+      {floatingPanels && floatingPanels.length > 0 ? (
+        <div className="k-hero__panels" aria-hidden="true">
+          {floatingPanels.map((panel) => (
+            <div
+              key={panel.id}
+              className={`k-hero__panel ${panel.slotClass}`}
+              style={{ ["--panel-index" as string]: panel.staggerIndex }}
+            >
+              <div
+                className="k-hero__panel-parallax"
+                data-parallax={panel.parallaxSpeed}
+              >
+                <ResponsivePicture
+                  asset={panel.image}
+                  priority
+                  sizes="(min-width: 1024px) 26vw, 1px"
+                  imgClassName="k-hero__panel-img"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : null}
 
       {/* Stacked scrims directly on the section, not on media */}
       <div className="k-hero__scrim-strong" aria-hidden="true" />

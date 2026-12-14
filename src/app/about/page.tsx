@@ -8,10 +8,9 @@ import {
 import { SITE_CONFIG } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo";
 import { StatRow } from "@/components/motion/Counter";
-import { CurtainMedia } from "@/components/motion/CurtainMedia";
+import { ParallaxMontage } from "@/components/sections/ParallaxMontage";
 import Reveal from "@/components/motion/Reveal";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
-import { ResponsivePicture } from "@/components/ui/ResponsivePicture";
 
 export const metadata = buildPageMetadata({
   title: `About | ${SITE_CONFIG.brandShown}`,
@@ -20,12 +19,28 @@ export const metadata = buildPageMetadata({
   path: "/about",
 });
 
-const ABOUT_IMAGE = {
-  basePath: "/images/about/kairo-about-valley-4x5",
-  alt: "Green tea estates and misty hills in Munnar, Kerala",
-  width: 1200,
-  height: 1500,
-  ratio: "4:5" as const,
+const ABOUT_MONTAGE = {
+  primary: {
+    basePath: "/images/about/kairo-about-valley-4x5",
+    alt: "Green tea estates and misty hills in Munnar, Kerala",
+    width: 1200,
+    height: 1500,
+    ratio: "4:5" as const,
+  },
+  secondary: {
+    basePath: "/images/gallery/gallery-ooty-lake-4x5",
+    alt: "Quiet lake surrounded by trees in Ooty, Tamil Nadu",
+    width: 1200,
+    height: 1500,
+    ratio: "4:5" as const,
+  },
+  tertiary: {
+    basePath: "/images/gallery/gallery-trichy-corridor-3x2",
+    alt: "Carved granite stone temple corridor in Tiruchirappalli, Tamil Nadu",
+    width: 1440,
+    height: 960,
+    ratio: "3:2" as const,
+  },
 };
 
 export default function AboutPage() {
@@ -82,13 +97,11 @@ export default function AboutPage() {
           </Reveal>
 
           <div className="k-split__media">
-            <CurtainMedia className="k-split__aspect">
-              <ResponsivePicture
-                asset={ABOUT_IMAGE}
-                sizes="(min-width: 1024px) 44vw, 92vw"
-                imgClassName="k-split__img"
-              />
-            </CurtainMedia>
+            <ParallaxMontage
+              primary={ABOUT_MONTAGE.primary}
+              secondary={ABOUT_MONTAGE.secondary}
+              tertiary={ABOUT_MONTAGE.tertiary}
+            />
           </div>
         </div>
       </section>

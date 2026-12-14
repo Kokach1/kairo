@@ -6,6 +6,7 @@ import { SITE_CONFIG } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo";
 import { ServiceIcon } from "@/components/sections/ServiceIcon";
 import { CurtainMedia } from "@/components/motion/CurtainMedia";
+import { StaggerGrid } from "@/components/motion/StaggerGrid";
 import Reveal from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { ResponsivePicture } from "@/components/ui/ResponsivePicture";
@@ -32,7 +33,7 @@ export default function ServicesIndexPage() {
 
       <section className="k-section-tight k-bg-base">
         <div className="k-container">
-          <div className="k-services-grid">
+          <StaggerGrid className="k-services-grid" stepMs={100}>
             {SERVICES.map((srv) => (
               <article key={srv.slug} className="k-service-cell">
                 <ServiceIcon name={srv.icon} size={28} />
@@ -49,7 +50,7 @@ export default function ServicesIndexPage() {
                 />
               </article>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 

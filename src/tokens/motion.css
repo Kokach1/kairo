@@ -26,10 +26,14 @@
 
   /* --- Stagger --------------------------------------------------------- */
   --kairo-stagger-tight: 20ms;   /* characters inside one word */
+  --kairo-stagger-panel: 60ms;   /* hero floating media panels */
   --kairo-stagger-base: 100ms;   /* items in a grid, words in a headline */
   --kairo-stagger-wide: 150ms;   /* cards in a row, list items */
   --kairo-stagger-word: 200ms;   /* display headline word stagger */
   --kairo-stagger-loose: 300ms;  /* between separate counters or blocks */
+
+  /* --- Durations for card stagger & montage ---------------------------- */
+  --kairo-dur-card: 1000ms;      /* card grid directional stagger */
 
   /* --- Easings ---------------------------------------------------------
      Four curves cover the site. Do not add a fifth without a reason. */
@@ -52,6 +56,7 @@
   /* --- Distances ------------------------------------------------------- */
   --kairo-lift: 40px;    /* the standard reveal offset for a block */
   --kairo-lift-sm: 16px; /* a tighter offset for small items */
+  --kairo-stagger-offset: 30px; /* alternating convergence offset */
   --kairo-blur-in: 20px; /* starting blur for a heading reveal */
 }
 

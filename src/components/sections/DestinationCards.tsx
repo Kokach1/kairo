@@ -3,10 +3,11 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Destination } from "@/content/types";
 import { ResponsivePicture } from "@/components/ui/ResponsivePicture";
+import { StaggerGrid } from "@/components/motion/StaggerGrid";
 
 /**
  * Editorial 2-column destination showcase on desktop (tall + offset)
- * collapsing to a snap rail flush to gutter below 1024px.
+ * with directional stagger convergence, collapsing to a snap rail below 1024px.
  */
 export function DestinationCards({
   destinations,
@@ -14,7 +15,7 @@ export function DestinationCards({
   destinations: Destination[];
 }) {
   return (
-    <div className="k-dest-grid">
+    <StaggerGrid className="k-dest-grid" stepMs={140}>
       {destinations.map((dest, idx) => (
         <article
           key={dest.slug}
@@ -42,6 +43,6 @@ export function DestinationCards({
           />
         </article>
       ))}
-    </div>
+    </StaggerGrid>
   );
 }

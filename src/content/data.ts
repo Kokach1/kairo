@@ -62,6 +62,173 @@ export const HOME_COPY = {
   },
 };
 
+export const HOME_MONTAGE_MEDIA = {
+  primary: HOME_COPY.editorialSplit.image,
+  secondary: {
+    basePath: "/images/gallery/gallery-kodaikanal-lake-4x5",
+    alt: "Kodaikanal lake framed by green hills and morning clouds in Tamil Nadu",
+    width: 1200,
+    height: 1500,
+    ratio: "4:5" as const,
+  },
+  tertiary: {
+    basePath: "/images/gallery/gallery-nilgiris-mist-3x2",
+    alt: "Misty green Nilgiri hill slopes covered in clouds",
+    width: 1440,
+    height: 960,
+    ratio: "3:2" as const,
+  },
+};
+
+export const HERO_FLOATING_MEDIA = [
+  {
+    id: "panel-munnar",
+    slotClass: "k-hero__panel--a",
+    parallaxSpeed: 28,
+    staggerIndex: 0,
+    image: {
+      basePath: "/images/about/kairo-hill-road-4x5",
+      alt: "Curving road through green tea hills in Munnar, Kerala",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5" as const,
+    },
+  },
+  {
+    id: "panel-madurai",
+    slotClass: "k-hero__panel--b",
+    parallaxSpeed: -22,
+    staggerIndex: 1,
+    image: {
+      basePath: "/images/destinations/dest-tamil-nadu-temple-4x5",
+      alt: "Carved temple gopuram in Madurai, Tamil Nadu",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5" as const,
+    },
+  },
+  {
+    id: "panel-ooty",
+    slotClass: "k-hero__panel--c",
+    parallaxSpeed: 18,
+    staggerIndex: 2,
+    image: {
+      basePath: "/images/gallery/gallery-ooty-lake-4x5",
+      alt: "Quiet lake surrounded by tall trees in Ooty",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5" as const,
+    },
+  },
+  {
+    id: "panel-cab",
+    slotClass: "k-hero__panel--d",
+    parallaxSpeed: -14,
+    staggerIndex: 3,
+    image: {
+      basePath: "/images/services/service-cab-services-3x2",
+      alt: "View through a cab windscreen along a quiet tree-lined highway",
+      width: 1440,
+      height: 960,
+      ratio: "3:2" as const,
+    },
+  },
+];
+
+export const SOUTH_INDIA_GALLERY = [
+  {
+    id: "slide-backwaters",
+    region: "Kerala",
+    title: "Backwaters & waterways",
+    caption: "Relaxed coastal and canal transfers with door-to-door pickup.",
+    image: {
+      basePath: "/images/destinations/dest-kerala-backwaters-16x9",
+      alt: "Traditional houseboat cruising across open backwaters in Kerala",
+      width: 1440,
+      height: 810,
+      ratio: "16:9" as const,
+    },
+  },
+  {
+    id: "slide-munnar",
+    region: "Kerala",
+    title: "Hill country & tea slopes",
+    caption: "Unhurried mountain drives with experienced hill-route drivers.",
+    image: {
+      basePath: "/images/services/service-tour-packages-3x2",
+      alt: "Misty mountain road winding through green tea plantations in Munnar",
+      width: 1440,
+      height: 960,
+      ratio: "3:2" as const,
+    },
+  },
+  {
+    id: "slide-trichy",
+    region: "Tamil Nadu",
+    title: "Pilgrimage corridors",
+    caption: "Peaceful temple trips timed for morning darshan and family comfort.",
+    image: {
+      basePath: "/images/gallery/gallery-trichy-corridor-3x2",
+      alt: "Carved granite stone temple corridor in Tiruchirappalli, Tamil Nadu",
+      width: 1440,
+      height: 960,
+      ratio: "3:2" as const,
+    },
+  },
+  {
+    id: "slide-kanyakumari",
+    region: "Tamil Nadu",
+    title: "Southern coast drives",
+    caption: "Easy day and multi-day road journeys departing from Trivandrum.",
+    image: {
+      basePath: "/images/gallery/gallery-kanyakumari-coast-4x5",
+      alt: "Ocean waves breaking over dark coastal rocks at Kanyakumari",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5" as const,
+    },
+  },
+  {
+    id: "slide-kodaikanal",
+    region: "Tamil Nadu",
+    title: "Lakes & hill towns",
+    caption: "Customised stays and return transfers tailored to your group.",
+    image: {
+      basePath: "/images/gallery/gallery-kodaikanal-hills-3x2",
+      alt: "Terraced hillside village and green mountain valley in Kodaikanal",
+      width: 1440,
+      height: 960,
+      ratio: "3:2" as const,
+    },
+  },
+  {
+    id: "slide-mahabalipuram",
+    region: "Tamil Nadu",
+    title: "Heritage stops",
+    caption: "Flexible routes covering coastal shrines and historic towns.",
+    image: {
+      basePath: "/images/destinations/dest-tamil-nadu-temple-16x9",
+      alt: "Ancient stone Shore Temple beside green lawns in Mahabalipuram",
+      width: 1440,
+      height: 810,
+      ratio: "16:9" as const,
+    },
+  },
+  {
+    id: "slide-forest-road",
+    region: "Kerala & Tamil Nadu",
+    title: "Clean cabs on schedule",
+    caption: "Quoted clearly upfront so nothing unexpected is added later.",
+    image: {
+      basePath: "/images/services/service-personalised-holidays-3x2",
+      alt: "Silver car travelling along a quiet road surrounded by tall green forest trees",
+      width: 1440,
+      height: 960,
+      ratio: "3:2" as const,
+    },
+  },
+];
+
 export const STATS: StatItem[] = [
   {
     value: 2,

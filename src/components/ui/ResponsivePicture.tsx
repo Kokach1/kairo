@@ -23,7 +23,11 @@ export function ResponsivePicture({
   imgClassName = "",
 }: ResponsivePictureProps) {
   const widths =
-    asset.ratio === "4:5" ? [375, 750, 1200] : [480, 960, 1440, 2400];
+    asset.ratio === "4:5"
+      ? [375, 750, 1200]
+      : asset.width >= 2000
+        ? [480, 960, 1440, 2400]
+        : [480, 960, 1440];
 
   const makeSrcSet = (base: string, ext: string, ws: number[]) =>
     ws.map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");

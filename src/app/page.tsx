@@ -4,9 +4,12 @@ import { ArrowRight, Check } from "lucide-react";
 import {
   DESTINATIONS,
   ENQUIRY_REASSURANCE,
+  HERO_FLOATING_MEDIA,
   HOME_COPY,
+  HOME_MONTAGE_MEDIA,
   OFFERS,
   SERVICES,
+  SOUTH_INDIA_GALLERY,
   STATS,
 } from "@/content/data";
 import { SITE_CONFIG } from "@/config/site";
@@ -15,12 +18,13 @@ import { HeroFullBleed } from "@/components/sections/HeroFullBleed";
 import { DisplayHeadline } from "@/components/sections/DisplayHeadline";
 import { DestinationCards } from "@/components/sections/DestinationCards";
 import { ServiceIcon } from "@/components/sections/ServiceIcon";
+import { PinnedGallery } from "@/components/sections/PinnedGallery";
+import { ParallaxMontage } from "@/components/sections/ParallaxMontage";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 import { StatRow } from "@/components/motion/Counter";
-import { CurtainMedia } from "@/components/motion/CurtainMedia";
+import { StaggerGrid } from "@/components/motion/StaggerGrid";
 import Reveal from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
-import { ResponsivePicture } from "@/components/ui/ResponsivePicture";
 import { TravelAgencyJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = buildPageMetadata({
@@ -53,7 +57,7 @@ export default function HomePage() {
     <>
       <TravelAgencyJsonLd />
 
-      {/* 2. Full-bleed Hero */}
+      {/* 2. Full-bleed Multi-Panel Theatrical Hero */}
       <HeroFullBleed
         variant="home"
         eyebrow={HOME_COPY.hero.eyebrow}
@@ -61,6 +65,7 @@ export default function HomePage() {
         lead={HOME_COPY.hero.lead}
         image={HERO_DESKTOP_IMAGE}
         mobileImage={HERO_MOBILE_IMAGE}
+        floatingPanels={HERO_FLOATING_MEDIA}
       />
 
       {/* 3. Statement Block (DisplayHeadline) */}
@@ -74,7 +79,10 @@ export default function HomePage() {
       />
 
       {/* 4. Stat Band */}
-      <section className="k-section k-section-inverse k-on-dark" aria-label="Service overview figures">
+      <section
+        className="k-section k-section-inverse k-on-dark"
+        aria-label="Service overview figures"
+      >
         <div className="k-container">
           <StatRow stats={STATS} />
         </div>
@@ -99,7 +107,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. What we do (Six service lines in 3x2 grid) */}
+      {/* 6. Pinned Horizontal Gallery across Kerala & Tamil Nadu */}
+      <PinnedGallery
+        eyebrow="On the road"
+        heading="Across Kerala and Tamil Nadu"
+        slides={SOUTH_INDIA_GALLERY}
+      />
+
+      {/* 7. What we do (Six service lines in 3x2 grid with directional stagger) */}
       <section className="k-section k-services-band">
         <div className="k-container">
           <div className="k-section-head">
@@ -114,7 +129,7 @@ export default function HomePage() {
             </Button>
           </div>
 
-          <div className="k-services-grid">
+          <StaggerGrid className="k-services-grid" stepMs={100}>
             {SERVICES.map((srv) => (
               <article key={srv.slug} className="k-service-cell">
                 <ServiceIcon name={srv.icon} size={28} />
@@ -131,13 +146,13 @@ export default function HomePage() {
                 />
               </article>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
-      {/* 7. Editorial Split with Curtain Reveal */}
+      {/* 8. Editorial Split with 3-layer Scroll-Scrubbed Parallax Montage */}
       <section className="k-section k-bg-alt">
-        <div className="k-container k-split">
+        <div className="k-container k-split k-split--montage">
           <Reveal>
             <p className="k-eyebrow">{HOME_COPY.editorialSplit.eyebrow}</p>
             <h2 className="k-h2 mt-3">{HOME_COPY.editorialSplit.title}</h2>
@@ -150,18 +165,16 @@ export default function HomePage() {
           </Reveal>
 
           <div className="k-split__media">
-            <CurtainMedia className="k-split__aspect">
-              <ResponsivePicture
-                asset={HOME_COPY.editorialSplit.image}
-                sizes="(min-width: 1024px) 44vw, 92vw"
-                imgClassName="k-split__img"
-              />
-            </CurtainMedia>
+            <ParallaxMontage
+              primary={HOME_MONTAGE_MEDIA.primary}
+              secondary={HOME_MONTAGE_MEDIA.secondary}
+              tertiary={HOME_MONTAGE_MEDIA.tertiary}
+            />
           </div>
         </div>
       </section>
 
-      {/* 8. Optional Offers Band (renders nothing when OFFERS is empty) */}
+      {/* 9. Optional Offers Band (renders nothing when OFFERS is empty) */}
       {OFFERS.length > 0 ? (
         <section className="k-section k-bg-base">
           <div className="k-container">
@@ -178,7 +191,7 @@ export default function HomePage() {
         </section>
       ) : null}
 
-      {/* 9. Closing Invitation */}
+      {/* 10. Closing Invitation */}
       <section className="k-section k-section-deep k-on-dark">
         <div className="k-container k-closing-grid">
           <Reveal>
