@@ -24,7 +24,8 @@ export const SITE_CONFIG = {
   phoneDisplay: process.env.NEXT_PUBLIC_PHONE_DISPLAY || "",
   phoneTel: process.env.NEXT_PUBLIC_PHONE_TEL || "",
   whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, ""),
-  whatsappPrefill: "Hello Kairo Tours, I would like to enquire about a trip.",
+  whatsappPrefill:
+    "Hello Kairo Tours, I would like to enquire about a cab or tour package. Could you share a quote?",
   email: process.env.NEXT_PUBLIC_EMAIL || "",
   openingHours: process.env.NEXT_PUBLIC_OPENING_HOURS || "",
   socialLinks: [
