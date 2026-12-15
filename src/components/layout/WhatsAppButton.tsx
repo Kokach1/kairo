@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { SITE_CONFIG, getWhatsAppHref } from "@/config/site";
 import { trackWhatsAppClick } from "@/lib/analytics";
 
@@ -26,15 +27,14 @@ export function WhatsAppButton() {
 
   if (!href) {
     return (
-      <button
-        type="button"
-        disabled
-        aria-label={`WhatsApp chat with ${SITE_CONFIG.brandShown} unavailable until phone number is configured`}
-        title="WhatsApp number will be linked once confirmed"
-        className="k-whatsapp-fab k-whatsapp-fab--disabled"
+      <Link
+        href="/contact"
+        aria-label={`Send an enquiry to ${SITE_CONFIG.brandShown}`}
+        title="Open enquiry form (WhatsApp number pending)"
+        className="k-whatsapp-fab"
       >
         <WhatsAppGlyph />
-      </button>
+      </Link>
     );
   }
 

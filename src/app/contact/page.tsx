@@ -2,6 +2,7 @@ import React from "react";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import {
   SITE_CONFIG,
+  getGoogleMapsHref,
   getWhatsAppHref,
   hasEmailConfig,
   hasPhoneConfig,
@@ -47,7 +48,14 @@ export default function ContactPage() {
               <ul className="mt-5 space-y-4">
                 <li className="flex items-start gap-3">
                   <MapPin size={18} aria-hidden="true" className="mt-1 shrink-0 text-green-600" />
-                  <span className="k-body">{SITE_CONFIG.address}</span>
+                  <a
+                    href={getGoogleMapsHref()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="k-inline-link"
+                  >
+                    {SITE_CONFIG.address}
+                  </a>
                 </li>
 
                 {phoneReady ? (

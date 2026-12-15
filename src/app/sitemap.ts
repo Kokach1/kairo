@@ -20,7 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
     "/cookies",
     "/cancellation",
-    "/credits",
   ];
 
   return [

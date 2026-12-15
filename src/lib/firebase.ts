@@ -1,11 +1,13 @@
 import { initializeApp, getApps, FirebaseApp } from "firebase/app";
+import { getAuth, Auth } from "firebase/auth";
 import { getFirestore, Firestore } from "firebase/firestore";
 import { SITE_CONFIG, hasFirebaseConfig } from "@/config/site";
 
 let cachedApp: FirebaseApp | null = null;
 let cachedDb: Firestore | null = null;
+let cachedAuth: Auth | null = null;
 
-export function getFirebaseDb(): Firestore | null {
+function getFirebaseApp(): FirebaseApp | null {
   if (!hasFirebaseConfig()) return null;
 
   if (!cachedApp) {
@@ -22,9 +24,19 @@ export function getFirebaseDb(): Firestore | null {
           });
   }
 
-  if (!cachedDb) {
-    cachedDb = getFirestore(cachedApp);
-  }
+  return cachedApp;
+}
 
+export function getFirebaseDb(): Firestore | null {
+  const app = getFirebaseApp();
+  if (!app) return null;
+  if (!cachedDb) cachedDb = getFirestore(app);
   return cachedDb;
+}
+
+export function getFirebaseAuth(): Auth | null {
+  const app = getFirebaseApp();
+  if (!app) return null;
+  if (!cachedAuth) cachedAuth = getAuth(app);
+  return cachedAuth;
 }

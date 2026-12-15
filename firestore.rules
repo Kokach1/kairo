@@ -2,10 +2,19 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Enquiries: append-only create with strict field allowlist.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'jeswinjoy615@gmail.com',
+          'jeswinjoy3695@gmail.com'
+        ];
+    }
+
+    // Enquiries: public append-only create with strict field allowlist.
     // Rejects unexpected fields (such as passport or ID upload attempts) per R48.
     match /enquiries/{enquiryId} {
-      allow read, update, delete: if false;
+      allow read, delete: if isAdmin();
+      allow update: if false;
       allow create: if
         request.resource.data.keys().hasOnly([
           'name',
@@ -42,9 +51,10 @@ service cloud.firestore {
         && request.resource.data.form_name in ['single-step', 'wizard', 'trip-enquiry'];
     }
 
-    // Footer updates signup: append-only email collection.
+    // Footer updates signup: public append-only email collection.
     match /newsletter_subscribers/{subscriberId} {
-      allow read, update, delete: if false;
+      allow read, delete: if isAdmin();
+      allow update: if false;
       allow create: if
         request.resource.data.keys().hasOnly(['email', 'page_path', 'created_at'])
         && request.resource.data.email is string

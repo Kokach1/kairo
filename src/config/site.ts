@@ -70,6 +70,12 @@ export function getWhatsAppHref(): string | null {
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${text}`;
 }
 
+export function getGoogleMapsHref(): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    SITE_CONFIG.address
+  )}`;
+}
+
 export function assertProductionConfig(): void {
   if (process.env.STRICT_PRODUCTION_CONFIG !== "true") return;
 

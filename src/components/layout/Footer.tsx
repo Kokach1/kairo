@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Instagram, Phone, Mail, MapPin, Clock } from "lucide-react";
 import {
   SITE_CONFIG,
+  getGoogleMapsHref,
   hasEmailConfig,
   hasPhoneConfig,
 } from "@/config/site";
@@ -247,8 +248,16 @@ export function Footer() {
                 ) : null}
 
                 <li className="k-footer__address">
-                  <MapPin size={15} aria-hidden="true" className="k-footer__contact-icon" />
-                  <span>{SITE_CONFIG.address}</span>
+                  <a
+                    href={getGoogleMapsHref()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${SITE_CONFIG.address} in Google Maps`}
+                    className="k-footer__contact-link"
+                  >
+                    <MapPin size={15} aria-hidden="true" className="k-footer__contact-icon" />
+                    <span>{SITE_CONFIG.address}</span>
+                  </a>
                 </li>
 
                 {SITE_CONFIG.openingHours ? (
@@ -291,7 +300,6 @@ export function Footer() {
               <Link href="/terms">Terms</Link>
               <Link href="/cookies">Cookies</Link>
               <Link href="/cancellation">Cancellation</Link>
-              <Link href="/credits">Photo credits</Link>
             </nav>
           </div>
         </div>
