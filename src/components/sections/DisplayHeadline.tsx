@@ -81,18 +81,22 @@ export function DisplayHeadline({
     };
   }, []);
 
-  const renderWords = (line: string, baseOffset: number) =>
-    line.split(" ").map((word, i) => (
-      <span key={`${word}-${i}`} className="k-statement__word-mask">
-        <span
-          className={`k-statement__word ${revealed ? "is-visible" : ""}`}
-          style={{ ["--word-index" as string]: baseOffset + i }}
-        >
-          {word}
+  const renderWords = (line: string, baseOffset: number) => {
+    const words = line.split(" ");
+    return words.map((word, i) => (
+      <React.Fragment key={`${word}-${i}`}>
+        <span className="k-statement__word-mask">
+          <span
+            className={`k-statement__word ${revealed ? "is-visible" : ""}`}
+            style={{ ["--word-index" as string]: baseOffset + i }}
+          >
+            {word}
+          </span>
         </span>
-        {i < line.split(" ").length - 1 ? " " : ""}
-      </span>
+        {i < words.length - 1 ? " " : ""}
+      </React.Fragment>
     ));
+  };
 
   const words1Count = lineOne.split(" ").length;
 

@@ -116,15 +116,17 @@ export function HeroFullBleed({
             }
           >
             {words.map((word, idx) => (
-              <span key={`${word}-${idx}`} className="k-hero__word-mask">
-                <span
-                  className="k-hero__word"
-                  style={{ ["--word-index" as string]: idx }}
-                >
-                  {word}
+              <React.Fragment key={`${word}-${idx}`}>
+                <span className="k-hero__word-mask">
+                  <span
+                    className="k-hero__word"
+                    style={{ ["--word-index" as string]: idx }}
+                  >
+                    {word}
+                  </span>
                 </span>
                 {idx < words.length - 1 ? " " : ""}
-              </span>
+              </React.Fragment>
             ))}
           </h1>
 
