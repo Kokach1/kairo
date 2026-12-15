@@ -961,16 +961,30 @@ main {
   }
 }
 
+.k-statement__stack {
+  margin-top: var(--kairo-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kairo-space-6);
+}
+
+.k-statement__stack .k-statement__body-col {
+  align-self: flex-end;
+  max-width: var(--kairo-measure-lead);
+}
+
 .k-statement__heading {
   max-width: none;
+  font-size: var(--kairo-text-statement);
 }
 
 .k-statement__line {
   display: block;
+  white-space: nowrap;
 }
 
 .k-statement__line--indent {
-  padding-left: 7.5vw;
+  padding-left: clamp(1.25rem, 6.5vw, 5.5rem);
 }
 
 .k-statement__word-mask {
@@ -981,6 +995,7 @@ main {
 
 .k-statement__word {
   display: inline-block;
+  white-space: nowrap;
   opacity: 0.001;
   transform: translate3d(-30px, 2em, 0) rotate(0.8deg);
   transition:
@@ -3038,13 +3053,17 @@ main {
   display: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1120px) {
   .k-hero__panels {
     display: block;
     position: absolute;
     inset: 0;
     pointer-events: none;
     overflow: hidden;
+  }
+
+  .k-hero__text-block {
+    max-width: 48vw;
   }
 }
 
@@ -3072,41 +3091,41 @@ main {
 }
 
 .k-hero__panel--a {
-  width: 24vw;
-  max-width: 340px;
+  width: 18vw;
+  max-width: 260px;
   aspect-ratio: 4 / 5;
   top: calc(var(--kairo-header-height) + var(--kairo-space-6));
-  right: 16vw;
+  right: 17vw;
   animation: kairo-panel-from-top var(--kairo-dur-page) var(--kairo-ease-in-out-expo) both;
   animation-delay: calc(var(--panel-index, 0) * var(--kairo-stagger-panel));
 }
 
 .k-hero__panel--b {
-  width: 15vw;
-  max-width: 220px;
+  width: 13vw;
+  max-width: 190px;
   aspect-ratio: 4 / 5;
-  top: calc(var(--kairo-header-height) + var(--kairo-space-9));
+  top: calc(var(--kairo-header-height) + var(--kairo-space-8));
   right: var(--kairo-gutter);
   animation: kairo-panel-from-bottom var(--kairo-dur-page) var(--kairo-ease-in-out-expo) both;
   animation-delay: calc(var(--panel-index, 1) * var(--kairo-stagger-panel));
 }
 
 .k-hero__panel--c {
-  width: 16vw;
-  max-width: 230px;
+  width: 13vw;
+  max-width: 195px;
   aspect-ratio: 4 / 5;
   bottom: var(--kairo-space-7);
-  right: 36vw;
+  right: 23vw;
   animation: kairo-panel-from-bottom var(--kairo-dur-page) var(--kairo-ease-in-out-expo) both;
   animation-delay: calc(var(--panel-index, 2) * var(--kairo-stagger-panel));
 }
 
 .k-hero__panel--d {
-  width: 20vw;
-  max-width: 290px;
+  width: 18vw;
+  max-width: 260px;
   aspect-ratio: 3 / 2;
   bottom: var(--kairo-space-6);
-  right: 6vw;
+  right: var(--kairo-gutter);
   animation: kairo-panel-from-top var(--kairo-dur-page) var(--kairo-ease-in-out-expo) both;
   animation-delay: calc(var(--panel-index, 3) * var(--kairo-stagger-panel));
 }

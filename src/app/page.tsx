@@ -76,6 +76,7 @@ export default function HomePage() {
         body={HOME_COPY.statement.body}
         ctaLabel={HOME_COPY.statement.ctaLabel}
         ctaHref={HOME_COPY.statement.ctaHref}
+        sideBySide={false}
       />
 
       {/* 4. Stat Band */}

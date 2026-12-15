@@ -12,7 +12,7 @@ import {
  * Kept verbatim including em-dashes and spelling.
  */
 export const ABOUT_PARAGRAPH =
-  "With two years of trusted service in cabs and travels, we specialize in getting you where you need to be—safely and right on schedule.\n\nFrom reliable door-to-door pick and drop—especially punctual airport transfers—to customized package tours and peaceful pilgrimage trips, we handle every detail of your journey. Backed by a clean, versatile fleet of cabs and experienced drivers, we ensure straightforward pricing and a comfortable ride every single time.";
+  "With two years of trusted service in cabs and travels, we specialise in getting you where you need to be—safely and right on schedule.\n\nFrom reliable door-to-door pick and drop—especially punctual airport transfers—to customised package tours and peaceful pilgrimage trips, we handle every detail of your journey. Backed by a clean, versatile fleet of cabs and experienced drivers, we ensure straightforward pricing and a comfortable ride every single time.";
 
 export const ABOUT_PARAGRAPHS = ABOUT_PARAGRAPH.split("\n\n");
 

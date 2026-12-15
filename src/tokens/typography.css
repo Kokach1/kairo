@@ -27,6 +27,7 @@
      a 1440px desktop gets, and the middle term keeps the step even between. */
   --kairo-text-display-xl: clamp(3rem, 8vw, 7rem);
   --kairo-text-display-xl-mobile: clamp(2.25rem, 9vw, 3rem);
+  --kairo-text-statement: clamp(1.65rem, 6.2vw, 5.5rem);
   --kairo-text-display-l: clamp(2.5rem, 5vw, 4.5rem);
   --kairo-text-h2: clamp(1.75rem, 3vw, 3rem);
   --kairo-text-h3: 1.375rem;
