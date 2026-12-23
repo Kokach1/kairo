@@ -5,6 +5,7 @@ import {
   getGoogleMapsHref,
   getWhatsAppHref,
   hasEmailConfig,
+  hasPhone2Config,
   hasPhoneConfig,
 } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo";
@@ -15,12 +16,13 @@ import { TravelAgencyJsonLd } from "@/components/seo/JsonLd";
 export const metadata = buildPageMetadata({
   title: `Contact | ${SITE_CONFIG.brandShown}`,
   description:
-    "Contact Kairo Tours in Karyavattom, Kazhakkoottam, Trivandrum for cabs, airport transfers and tour packages across Kerala and Tamil Nadu.",
+    "Contact Kairo Tours in Karyavattom, Kazhakkoottam, Trivandrum for cabs, airport transfers and tour packages across South India.",
   path: "/contact",
 });
 
 export default function ContactPage() {
   const phoneReady = hasPhoneConfig();
+  const phone2Ready = hasPhone2Config();
   const emailReady = hasEmailConfig();
   const whatsappHref = getWhatsAppHref();
 
@@ -59,11 +61,18 @@ export default function ContactPage() {
                 </li>
 
                 {phoneReady ? (
-                  <li className="flex items-center gap-3">
-                    <Phone size={18} aria-hidden="true" className="shrink-0 text-green-600" />
-                    <a href={`tel:${SITE_CONFIG.phoneTel}`} className="k-inline-link">
-                      {SITE_CONFIG.phoneDisplay}
-                    </a>
+                  <li className="flex items-start gap-3">
+                    <Phone size={18} aria-hidden="true" className="mt-1 shrink-0 text-green-600" />
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                      <a href={`tel:${SITE_CONFIG.phoneTel}`} className="k-inline-link">
+                        {SITE_CONFIG.phoneDisplay}
+                      </a>
+                      {phone2Ready ? (
+                        <a href={`tel:${SITE_CONFIG.phoneTel2}`} className="k-inline-link">
+                          {SITE_CONFIG.phoneDisplay2}
+                        </a>
+                      ) : null}
+                    </div>
                   </li>
                 ) : null}
 

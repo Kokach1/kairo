@@ -1,8 +1,10 @@
 import {
   Destination,
+  DestinationPlace,
   FaqItem,
   Offer,
   ServiceLine,
+  SouthIndiaState,
   StatItem,
   Trip,
 } from "./types";
@@ -18,9 +20,9 @@ export const ABOUT_PARAGRAPHS = ABOUT_PARAGRAPH.split("\n\n");
 
 export const HOME_COPY = {
   hero: {
-    eyebrow: "Trivandrum, Kerala",
+    eyebrow: "Trivandrum, South India",
     headline: "Cabs and tours from Trivandrum",
-    lead: "Door-to-door cabs, punctual airport transfers, pilgrimage trips and package tours across Kerala and Tamil Nadu.",
+    lead: "Door-to-door cabs, punctual airport transfers, pilgrimage trips and package tours across South India.",
   },
   statement: {
     eyebrow: "How we work",
@@ -32,7 +34,7 @@ export const HOME_COPY = {
   },
   destinationsHeading: {
     eyebrow: "Destinations",
-    title: "Two states we travel across",
+    title: "Across South India",
     viewAllLabel: "View all destinations",
   },
   servicesHeading: {
@@ -43,7 +45,7 @@ export const HOME_COPY = {
   editorialSplit: {
     eyebrow: "About Kairo Tours",
     title: "Two years of steady service from Trivandrum",
-    body: "From reliable door-to-door pick and drop—especially punctual airport transfers—to customized package tours and peaceful pilgrimage trips, we ensure straightforward pricing and a comfortable ride every single time.",
+    body: "From reliable door-to-door pick and drop—especially punctual airport transfers—to customised package tours and peaceful pilgrimage trips, we ensure straightforward pricing and a comfortable ride every single time.",
     linkLabel: "Read our story",
     linkHref: "/about",
     image: {
@@ -216,7 +218,7 @@ export const SOUTH_INDIA_GALLERY = [
   },
   {
     id: "slide-forest-road",
-    region: "Kerala & Tamil Nadu",
+    region: "South India",
     title: "Clean cabs on schedule",
     caption: "Quoted clearly upfront so nothing unexpected is added later.",
     image: {
@@ -243,16 +245,459 @@ export const STATS: StatItem[] = [
     note: "From airport pick and drop to personalised holidays.",
   },
   {
-    value: 2,
+    value: 6,
     suffix: "",
-    label: "States covered",
-    note: "Road journeys across Kerala and Tamil Nadu.",
+    label: "States & UT covered",
+    note: "Road journeys across South India.",
   },
 ];
 
 /**
  * Strictly ordered per Question 7: Kerala first, Tamil Nadu second.
  */
+export const SOUTH_INDIA_STATES: SouthIndiaState[] = [
+  "Kerala",
+  "Tamil Nadu",
+  "Karnataka",
+  "Andhra Pradesh",
+  "Telangana",
+  "Puducherry",
+];
+
+/**
+ * Distinct, licensed stock photography for South India destinations and pilgrim sites.
+ * Zero duplicate photos, zero watermarks, every credit tracked in src/content/credits.ts.
+ */
+export const SOUTH_INDIA_PLACES: DestinationPlace[] = [
+  // Kerala (3 scenic + 3 pilgrim)
+  {
+    slug: "alleppey",
+    name: "Alleppey Backwaters",
+    state: "Kerala",
+    category: "scenic",
+    isPilgrim: false,
+    description: "Palm-lined canals and calm backwater routes across Alappuzha.",
+    image: {
+      basePath: "/images/destinations/south-india/alleppey",
+      alt: "Traditional houseboat resting beside green palms on Alleppey backwaters in Kerala",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-kerala-hero",
+  },
+  {
+    slug: "munnar",
+    name: "Munnar Hills",
+    state: "Kerala",
+    category: "scenic",
+    isPilgrim: false,
+    description: "Tea gardens and winding hill roads in the Western Ghats.",
+    image: {
+      basePath: "/images/destinations/south-india/munnar",
+      alt: "Green tea plantations along curving hill roads in Munnar, Kerala",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "editorial-split",
+  },
+  {
+    slug: "wayanad",
+    name: "Wayanad",
+    state: "Kerala",
+    category: "scenic",
+    isPilgrim: false,
+    description: "Green paddy plains, forest ridges and Ambukuthi Hill.",
+    image: {
+      basePath: "/images/destinations/south-india/wayanad",
+      alt: "Ambukuthi Hill rising behind green paddy fields and coconut palms in Wayanad, Kerala",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-wayanad",
+  },
+  {
+    slug: "padmanabhaswamy",
+    name: "Padmanabhaswamy Temple",
+    state: "Kerala",
+    category: "pilgrim",
+    isPilgrim: true,
+    description: "Historic Thiruvananthapuram shrine beside the Padmatheertham pond.",
+    image: {
+      basePath: "/images/destinations/south-india/padmanabhaswamy",
+      alt: "Gopuram of Sree Padmanabhaswamy Temple reflected in the Padmatheertham pond in Thiruvananthapuram",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-padmanabhaswamy",
+  },
+  {
+    slug: "guruvayur",
+    name: "Guruvayur Temple",
+    state: "Kerala",
+    category: "pilgrim",
+    isPilgrim: true,
+    description: "Renowned Sri Krishna pilgrimage shrine in Thrissur district.",
+    image: {
+      basePath: "/images/destinations/south-india/guruvayur",
+      alt: "Golden tiled roof and entrance courtyard of Guruvayur Sri Krishna Temple in Kerala",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-guruvayur",
+  },
+  {
+    slug: "sabarimala",
+    name: "Sabarimala",
+    state: "Kerala",
+    category: "pilgrim",
+    isPilgrim: true,
+    description: "Hilltop Lord Ayyappa shrine in the Western Ghats forest reserve.",
+    image: {
+      basePath: "/images/destinations/south-india/sabarimala",
+      alt: "Pilgrims gathered in front of the golden-roofed Sabarimala Sannidhanam shrine in Kerala",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-sabarimala",
+  },
+
+  // Tamil Nadu (2 pilgrim + 4 heritage/scenic/coast)
+  {
+    slug: "madurai-meenakshi",
+    name: "Madurai Meenakshi Temple",
+    state: "Tamil Nadu",
+    category: "pilgrim",
+    isPilgrim: true,
+    description: "Towering sculpted gopurams at the heart of Madurai.",
+    image: {
+      basePath: "/images/destinations/south-india/madurai-meenakshi",
+      alt: "Colourfully sculpted gopuram of Meenakshi Amman Temple in Madurai, Tamil Nadu",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-tn-card",
+  },
+  {
+    slug: "rameswaram",
+    name: "Rameswaram",
+    state: "Tamil Nadu",
+    category: "pilgrim",
+    isPilgrim: true,
+    description: "Pillared corridors of Ramanathaswamy Temple on Pamban Island.",
+    image: {
+      basePath: "/images/destinations/south-india/rameswaram",
+      alt: "Long painted stone-pillared corridor inside Ramanathaswamy Temple in Rameswaram, Tamil Nadu",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-rameswaram",
+  },
+  {
+    slug: "mahabalipuram",
+    name: "Mahabalipuram",
+    state: "Tamil Nadu",
+    category: "heritage",
+    isPilgrim: false,
+    description: "Granite Shore Temple overlooking the Bay of Bengal coast.",
+    image: {
+      basePath: "/images/destinations/south-india/mahabalipuram",
+      alt: "Granite Shore Temple standing beside green lawns in Mahabalipuram, Tamil Nadu",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-tn-hero",
+  },
+  {
+    slug: "ooty",
+    name: "Ooty",
+    state: "Tamil Nadu",
+    category: "scenic",
+    isPilgrim: false,
+    description: "Cool Nilgiri hill town known for lakes and botanical gardens.",
+    image: {
+      basePath: "/images/destinations/south-india/ooty",
+      alt: "Calm lake surrounded by tall trees in Ooty, Tamil Nadu",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "gallery-ooty-lake",
+  },
+  {
+    slug: "kodaikanal",
+    name: "Kodaikanal",
+    state: "Tamil Nadu",
+    category: "scenic",
+    isPilgrim: false,
+    description: "Misty lakefront and pine-covered hills in Dindigul district.",
+    image: {
+      basePath: "/images/destinations/south-india/kodaikanal",
+      alt: "Kodaikanal lake framed by green hills and clouds in Tamil Nadu",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "gallery-kodaikanal-lake",
+  },
+  {
+    slug: "kanyakumari",
+    name: "Kanyakumari",
+    state: "Tamil Nadu",
+    category: "coast",
+    isPilgrim: false,
+    description: "Southernmost coastal tip where three seas meet.",
+    image: {
+      basePath: "/images/destinations/south-india/kanyakumari",
+      alt: "Thiruvalluvar statue on the rocky coast of Kanyakumari, Tamil Nadu",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "gallery-kanyakumari-coast",
+  },
+
+  // Karnataka (3 heritage/scenic + 2 pilgrim)
+  {
+    slug: "mysore",
+    name: "Mysore Palace",
+    state: "Karnataka",
+    category: "heritage",
+    isPilgrim: false,
+    description: "Iconic domed royal palace in the heart of Mysuru.",
+    image: {
+      basePath: "/images/destinations/south-india/mysore",
+      alt: "Red-domed facade and gardens of Mysore Palace in Karnataka",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-mysore",
+  },
+  {
+    slug: "hampi",
+    name: "Hampi",
+    state: "Karnataka",
+    category: "heritage",
+    isPilgrim: false,
+    description: "Lotus Mahal and carved stone ruins of the Vijayanagara capital.",
+    image: {
+      basePath: "/images/destinations/south-india/hampi",
+      alt: "Lotus Mahal stone pavilion standing inside the walled grounds at Hampi, Karnataka",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-hampi",
+  },
+  {
+    slug: "coorg",
+    name: "Coorg",
+    state: "Karnataka",
+    category: "scenic",
+    isPilgrim: false,
+    description: "Misty coffee-country hills and forested slopes of Kodagu.",
+    image: {
+      basePath: "/images/destinations/south-india/coorg",
+      alt: "Misty forested hills stretching across the horizon in Coorg, Karnataka",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-coorg",
+  },
+  {
+    slug: "udupi",
+    name: "Udupi Sri Krishna Matha",
+    state: "Karnataka",
+    category: "pilgrim",
+    isPilgrim: true,
+    description: "Coastal temple town centred on the Sri Krishna Matha.",
+    image: {
+      basePath: "/images/destinations/south-india/udupi",
+      alt: "Carved red and cream entrance arch of Sri Krishna Matha Temple in Udupi, Karnataka",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-udupi",
+  },
+  {
+    slug: "dharmasthala",
+    name: "Dharmasthala",
+    state: "Karnataka",
+    category: "pilgrim",
+    isPilgrim: true,
+    description: "Manjunatha Swamy pilgrimage temple beside the Nethravathi river.",
+    image: {
+      basePath: "/images/destinations/south-india/dharmasthala",
+      alt: "White and tiled facade of Manjunatha Swamy Temple in Dharmasthala, Karnataka",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-dharmasthala",
+  },
+
+  // Andhra Pradesh (1 pilgrim + 2 coast/hills)
+  {
+    slug: "tirumala",
+    name: "Tirumala",
+    state: "Andhra Pradesh",
+    category: "pilgrim",
+    isPilgrim: true,
+    description: "Hilltop Sri Venkateswara Temple in the Seshachalam hills.",
+    image: {
+      basePath: "/images/destinations/south-india/tirumala",
+      alt: "White gopuram and golden vimana of Tirumala Venkateswara Temple below green hills in Andhra Pradesh",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-tirumala",
+  },
+  {
+    slug: "visakhapatnam",
+    name: "Visakhapatnam",
+    state: "Andhra Pradesh",
+    category: "coast",
+    isPilgrim: false,
+    description: "Curving Bay of Bengal shoreline framed by coastal green hills.",
+    image: {
+      basePath: "/images/destinations/south-india/visakhapatnam",
+      alt: "Coastal highway curving beside sandy beaches and green hills in Visakhapatnam, Andhra Pradesh",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-visakhapatnam",
+  },
+  {
+    slug: "araku-valley",
+    name: "Araku Valley",
+    state: "Andhra Pradesh",
+    category: "scenic",
+    isPilgrim: false,
+    description: "Scenic Eastern Ghats hill road and valley views.",
+    image: {
+      basePath: "/images/destinations/south-india/araku-valley",
+      alt: "Open asphalt hill road leading towards blue Eastern Ghats ridges in Araku Valley, Andhra Pradesh",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-araku-valley",
+  },
+
+  // Telangana (3 heritage + 1 pilgrim)
+  {
+    slug: "charminar",
+    name: "Charminar, Hyderabad",
+    state: "Telangana",
+    category: "heritage",
+    isPilgrim: false,
+    description: "Four-minaret monument anchoring the old city of Hyderabad.",
+    image: {
+      basePath: "/images/destinations/south-india/charminar",
+      alt: "Arches and minarets of Charminar under clear afternoon sky in Hyderabad, Telangana",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-charminar",
+  },
+  {
+    slug: "golconda",
+    name: "Golconda Fort",
+    state: "Telangana",
+    category: "heritage",
+    isPilgrim: false,
+    description: "Granite citadel walls and arched gateways overlooking Hyderabad.",
+    image: {
+      basePath: "/images/destinations/south-india/golconda",
+      alt: "Fortified stone ramparts and arched doorway of Golconda Fort in Hyderabad, Telangana",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-golconda",
+  },
+  {
+    slug: "warangal",
+    name: "Warangal",
+    state: "Telangana",
+    category: "heritage",
+    isPilgrim: false,
+    description: "Finely carved Kakatiya stone temple sculpture in Warangal.",
+    image: {
+      basePath: "/images/destinations/south-india/warangal",
+      alt: "Carved ancient stone deity sculpture at a temple in Warangal, Telangana",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-warangal",
+  },
+  {
+    slug: "yadadri",
+    name: "Yadadri",
+    state: "Telangana",
+    category: "pilgrim",
+    isPilgrim: true,
+    description: "Carved stone gopuram of Sri Lakshmi Narasimha Swamy Temple.",
+    image: {
+      basePath: "/images/destinations/south-india/yadadri",
+      alt: "Carved granite gopuram entrance of Sri Lakshmi Narasimha Swamy Temple at Yadadri, Telangana",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-yadadri",
+  },
+
+  // Puducherry (2 heritage/coast)
+  {
+    slug: "puducherry-white-town",
+    name: "White Town, Puducherry",
+    state: "Puducherry",
+    category: "heritage",
+    isPilgrim: false,
+    description: "Quiet yellow-and-white colonial streets near the seafront.",
+    image: {
+      basePath: "/images/destinations/south-india/puducherry-white-town",
+      alt: "Yellow-and-white colonial street facade framed by green foliage in White Town, Puducherry",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-puducherry-white-town",
+  },
+  {
+    slug: "puducherry-coast",
+    name: "Promenade Coast, Puducherry",
+    state: "Puducherry",
+    category: "coast",
+    isPilgrim: false,
+    description: "Sandy shoreline and breakwater along the Bay of Bengal.",
+    image: {
+      basePath: "/images/destinations/south-india/puducherry-coast",
+      alt: "Curving sandy beach, rock breakwater and calm blue sea in Puducherry",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+    },
+    creditId: "dest-si-puducherry-coast",
+  },
+];
+
 export const DESTINATIONS: Destination[] = [
   {
     slug: "kerala",
@@ -347,9 +792,9 @@ export const SERVICES: ServiceLine[] = [
     order: 2,
     icon: "compass",
     oneLine:
-      "Customized tour packages across Kerala and Tamil Nadu planned around your dates.",
+      "Customised tour packages across South India planned around your dates.",
     body: [
-      "From short breaks to multi-day holidays across Kerala and Tamil Nadu, we handle every detail of your journey.",
+      "From short breaks to multi-day holidays across South India, we handle every detail of your journey.",
       "Share your preferred dates and group size, and Ashkar will call back within 3 hours during working hours with a clear quote.",
     ],
     whoItIsFor:
@@ -363,7 +808,7 @@ export const SERVICES: ServiceLine[] = [
     },
     seoTitle: "Tour Packages from Trivandrum | Kairo Tours",
     seoDescription:
-      "Full tour packages across Kerala and Tamil Nadu from Trivandrum. Clean cabs, experienced drivers, price on request.",
+      "Full tour packages across South India from Trivandrum. Clean cabs, experienced drivers, price on request.",
   },
   {
     slug: "cab-services",
@@ -377,7 +822,7 @@ export const SERVICES: ServiceLine[] = [
       "Tell us your pickup point, destination and dates for direct, straightforward pricing.",
     ],
     whoItIsFor:
-      "Anyone in and around Trivandrum looking for reliable cab travel across Kerala or Tamil Nadu.",
+      "Anyone in and around Trivandrum looking for reliable cab travel across South India.",
     image: {
       basePath: "/images/services/service-cab-services-3x2",
       alt: "Clean car travelling along a quiet palm-lined South Indian road",
@@ -387,7 +832,7 @@ export const SERVICES: ServiceLine[] = [
     },
     seoTitle: "Cab Services in Trivandrum | Kairo Tours",
     seoDescription:
-      "Clean cabs and experienced drivers for local and outstation travel in Kerala and Tamil Nadu. Enquire with Kairo Tours.",
+      "Clean cabs and experienced drivers for local and outstation travel across South India. Enquire with Kairo Tours.",
   },
   {
     slug: "pilgrimage-trips",
@@ -395,9 +840,9 @@ export const SERVICES: ServiceLine[] = [
     order: 4,
     icon: "landmark",
     oneLine:
-      "Peaceful, unhurried temple and pilgrimage travel across Kerala and Tamil Nadu.",
+      "Peaceful, unhurried temple and pilgrimage travel across South India.",
     body: [
-      "We arrange calm, punctual pilgrimage trips across Kerala and Tamil Nadu so families and elders can travel comfortably.",
+      "We arrange calm, punctual pilgrimage trips across South India so families and elders can travel comfortably.",
       "Every detail of the route and schedule is agreed beforehand with clear pricing.",
     ],
     whoItIsFor:
@@ -409,9 +854,9 @@ export const SERVICES: ServiceLine[] = [
       height: 800,
       ratio: "3:2",
     },
-    seoTitle: "Pilgrimage Trips across Kerala & Tamil Nadu | Kairo Tours",
+    seoTitle: "Pilgrimage Trips across South India | Kairo Tours",
     seoDescription:
-      "Peaceful pilgrimage trips from Trivandrum across Kerala and Tamil Nadu with experienced drivers. Price on request.",
+      "Peaceful pilgrimage trips from Trivandrum across South India with experienced drivers. Price on request.",
   },
   {
     slug: "group-tours",
@@ -435,7 +880,7 @@ export const SERVICES: ServiceLine[] = [
     },
     seoTitle: "Group Tours from Trivandrum | Kairo Tours",
     seoDescription:
-      "Group tours across Kerala and Tamil Nadu with straightforward pricing and punctual service from Kairo Tours.",
+      "Group tours across South India with straightforward pricing and punctual service from Kairo Tours.",
   },
   {
     slug: "personalised-holidays",
@@ -449,7 +894,7 @@ export const SERVICES: ServiceLine[] = [
       "Dates and pricing are confirmed directly after your enquiry, with payment settled directly with Kairo Expedition.",
     ],
     whoItIsFor:
-      "Travellers who want a custom route across Kerala or Tamil Nadu rather than a fixed schedule.",
+      "Travellers who want a custom route across South India rather than a fixed schedule.",
     image: {
       basePath: "/images/services/service-personalised-holidays-3x2",
       alt: "Silver car travelling along a quiet road surrounded by tall green forest trees",
@@ -457,9 +902,9 @@ export const SERVICES: ServiceLine[] = [
       height: 800,
       ratio: "3:2",
     },
-    seoTitle: "Personalised Holidays in Kerala & Tamil Nadu | Kairo Tours",
+    seoTitle: "Personalised Holidays in South India | Kairo Tours",
     seoDescription:
-      "Customised holidays in Kerala and Tamil Nadu planned around your dates and budget. Enquire with Kairo Tours.",
+      "Customised holidays in South India planned around your dates and budget. Enquire with Kairo Tours.",
   },
 ];
 
@@ -489,7 +934,16 @@ export const ENQUIRY_REASSURANCE = [
   "No payment online",
 ];
 
-export const DESTINATION_OPTIONS = ["Kerala", "Tamil Nadu", "Not sure yet"] as const;
+export const DESTINATION_OPTIONS = [
+  "Kerala",
+  "Tamil Nadu",
+  "Karnataka",
+  "Andhra Pradesh",
+  "Telangana",
+  "Puducherry",
+  "South India",
+  "Not sure yet",
+] as const;
 
 export const TRAVEL_PERIOD_OPTIONS = [
   "Exact dates",

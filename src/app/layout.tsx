@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     : new URL("https://kairo-tours-preview.web.app"),
   title: `${SITE_CONFIG.brandShown} | Cabs & Tour Packages from Trivandrum`,
   description:
-    "Door-to-door cabs, airport pick and drop, pilgrimage trips and tour packages from Trivandrum across Kerala and Tamil Nadu. Price on request.",
+    "Door-to-door cabs, airport pick and drop, pilgrimage trips and tour packages from Trivandrum across South India. Price on request.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

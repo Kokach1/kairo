@@ -3409,3 +3409,429 @@ main {
     transform: none !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Header & Footer Dual Phone Numbers
+   -------------------------------------------------------------------------- */
+.k-header__phones {
+  display: none;
+  align-items: center;
+  gap: var(--kairo-space-3);
+}
+
+@media (min-width: 768px) {
+  .k-header__phones {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .k-header__phones {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--kairo-space-4);
+  }
+}
+
+.k-header__phones .k-header__phone {
+  white-space: nowrap;
+  font-size: var(--kairo-text-caption);
+  line-height: 1.2;
+}
+
+@media (min-width: 1280px) {
+  .k-header__phones .k-header__phone {
+    font-size: var(--kairo-text-nav);
+  }
+}
+
+.k-footer__phones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--kairo-space-4);
+  row-gap: var(--kairo-space-2);
+}
+
+/* --------------------------------------------------------------------------
+   Fleet Gallery & Lightbox
+   -------------------------------------------------------------------------- */
+.k-fleet-count {
+  color: var(--kairo-text-muted);
+  white-space: nowrap;
+}
+
+.k-fleet-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--kairo-space-5);
+}
+
+@media (min-width: 640px) {
+  .k-fleet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .k-fleet-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--kairo-space-6);
+  }
+}
+
+.k-fleet-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kairo-space-3);
+}
+
+.k-fleet-card__btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: var(--kairo-border-width) solid var(--kairo-border);
+  border-radius: var(--kairo-radius-md);
+  background-color: var(--kairo-surface-tint);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+}
+
+.k-fleet-card__btn:focus-visible {
+  outline: 2px solid var(--kairo-focus-on-light);
+  outline-offset: 2px;
+}
+
+.k-fleet-card__frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.k-fleet-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--kairo-dur-slow) var(--kairo-ease-out-quart);
+}
+
+.k-fleet-card__btn:hover .k-fleet-card__img,
+.k-fleet-card__btn:focus-visible .k-fleet-card__img {
+  transform: scale(1.04);
+}
+
+.k-fleet-card__zoom {
+  position: absolute;
+  right: var(--kairo-space-3);
+  bottom: var(--kairo-space-3);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--kairo-radius-pill);
+  background-color: var(--kairo-green-900);
+  color: var(--kairo-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.88;
+  transition: opacity var(--kairo-dur-fast) var(--kairo-ease-standard);
+}
+
+.k-fleet-card__btn:hover .k-fleet-card__zoom,
+.k-fleet-card__btn:focus-visible .k-fleet-card__zoom {
+  opacity: 1;
+}
+
+.k-fleet-card__caption {
+  font-size: var(--kairo-text-small);
+  line-height: 1.5;
+  color: var(--kairo-text-muted);
+}
+
+/* Lightbox modal */
+.k-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--kairo-z-modal);
+  background-color: var(--kairo-scrim-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--kairo-space-4);
+}
+
+.k-lightbox__dialog {
+  width: 100%;
+  max-width: 1040px;
+  max-height: 94svh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kairo-space-3);
+}
+
+.k-lightbox__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--kairo-white);
+}
+
+.k-lightbox__counter {
+  font-family: var(--kairo-font-display);
+  font-size: var(--kairo-text-small);
+  font-weight: var(--kairo-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.k-lightbox__icon-btn,
+.k-lightbox__nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--kairo-radius-pill);
+  border: var(--kairo-border-width) solid var(--kairo-line-on-dark);
+  background-color: var(--kairo-green-900);
+  color: var(--kairo-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--kairo-dur-fast) var(--kairo-ease-standard);
+}
+
+.k-lightbox__icon-btn:hover,
+.k-lightbox__nav-btn:hover {
+  background-color: var(--kairo-green-700);
+}
+
+.k-lightbox__icon-btn:focus-visible,
+.k-lightbox__nav-btn:focus-visible {
+  outline: 2px solid var(--kairo-focus-on-dark);
+  outline-offset: 2px;
+}
+
+.k-lightbox__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kairo-space-3);
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.k-lightbox__img {
+  max-width: calc(100% - 104px);
+  max-height: 76svh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--kairo-radius-sm);
+  display: block;
+}
+
+@media (max-width: 639px) {
+  .k-lightbox__img {
+    max-width: 100%;
+    max-height: 68svh;
+  }
+  .k-lightbox__nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+  .k-lightbox__nav-btn--prev {
+    left: var(--kairo-space-2);
+  }
+  .k-lightbox__nav-btn--next {
+    right: var(--kairo-space-2);
+  }
+}
+
+.k-lightbox__caption {
+  color: var(--kairo-white);
+  font-size: var(--kairo-text-small);
+  line-height: 1.5;
+  text-align: center;
+  max-width: 62ch;
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   South India Destinations Grid & Filter Chips
+   -------------------------------------------------------------------------- */
+.k-si-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kairo-space-4);
+  margin-bottom: var(--kairo-space-6);
+}
+
+.k-si-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kairo-space-2);
+}
+
+.k-si-chip {
+  appearance: none;
+  border: var(--kairo-border-width) solid var(--kairo-border);
+  background-color: var(--kairo-surface);
+  color: var(--kairo-text);
+  border-radius: var(--kairo-radius-pill);
+  padding: var(--kairo-space-2) var(--kairo-space-4);
+  min-height: 40px;
+  font-family: var(--kairo-font-display);
+  font-size: var(--kairo-text-small);
+  font-weight: var(--kairo-weight-semibold);
+  cursor: pointer;
+  transition:
+    background-color var(--kairo-dur-fast) var(--kairo-ease-standard),
+    border-color var(--kairo-dur-fast) var(--kairo-ease-standard),
+    color var(--kairo-dur-fast) var(--kairo-ease-standard);
+}
+
+.k-si-chip:hover {
+  border-color: var(--kairo-green-700);
+  background-color: var(--kairo-surface-tint);
+}
+
+.k-si-chip.is-active {
+  background-color: var(--kairo-green-800);
+  border-color: var(--kairo-green-800);
+  color: var(--kairo-white);
+}
+
+.k-si-chip:focus-visible {
+  outline: 2px solid var(--kairo-focus-on-light);
+  outline-offset: 2px;
+}
+
+.k-si-count {
+  color: var(--kairo-text-muted);
+  white-space: nowrap;
+}
+
+.k-si-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--kairo-space-5);
+}
+
+@media (min-width: 640px) {
+  .k-si-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .k-si-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--kairo-space-6);
+  }
+}
+
+.k-si-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--kairo-surface);
+  border: var(--kairo-border-width) solid var(--kairo-border);
+  border-radius: var(--kairo-radius-md);
+  overflow: hidden;
+  transition:
+    transform var(--kairo-dur-base) var(--kairo-ease-out-quart),
+    box-shadow var(--kairo-dur-base) var(--kairo-ease-standard);
+}
+
+.k-si-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--kairo-shadow-md);
+}
+
+.k-si-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--kairo-surface-tint);
+}
+
+.k-si-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--kairo-dur-slow) var(--kairo-ease-out-quart);
+}
+
+.k-si-card:hover .k-si-card__img {
+  transform: scale(1.04);
+}
+
+.k-si-card__badge {
+  position: absolute;
+  top: var(--kairo-space-3);
+  left: var(--kairo-space-3);
+  padding: var(--kairo-space-1) var(--kairo-space-3);
+  border-radius: var(--kairo-radius-pill);
+  background-color: var(--kairo-green-900);
+  color: var(--kairo-white);
+  font-family: var(--kairo-font-display);
+  font-size: var(--kairo-text-caption);
+  font-weight: var(--kairo-weight-semibold);
+  letter-spacing: 0.04em;
+}
+
+.k-si-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: var(--kairo-space-5);
+  gap: var(--kairo-space-2);
+}
+
+.k-si-card__state {
+  color: var(--kairo-accent);
+}
+
+.k-si-card__title {
+  color: var(--kairo-text);
+  margin: 0;
+}
+
+.k-si-card__desc {
+  color: var(--kairo-text-muted);
+  margin: 0;
+}
+
+.k-si-card__cta {
+  margin-top: auto;
+  padding-top: var(--kairo-space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kairo-space-2);
+  font-family: var(--kairo-font-display);
+  font-size: var(--kairo-text-small);
+  font-weight: var(--kairo-weight-semibold);
+  color: var(--kairo-green-800);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-fleet-card__img,
+  .k-si-card,
+  .k-si-card__img {
+    transition: none !important;
+  }
+}

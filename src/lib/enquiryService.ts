@@ -3,11 +3,21 @@ import { getFirebaseDb } from "./firebase";
 
 export type EnquiryFormName = "single-step" | "wizard" | "trip-enquiry";
 
+export type EnquiryDestinationOption =
+  | "Kerala"
+  | "Tamil Nadu"
+  | "Karnataka"
+  | "Andhra Pradesh"
+  | "Telangana"
+  | "Puducherry"
+  | "South India"
+  | "Not sure yet";
+
 export interface EnquirySubmissionInput {
   name: string;
   phone: string;
   email: string;
-  destination: "Kerala" | "Tamil Nadu" | "Not sure yet";
+  destination: EnquiryDestinationOption;
   travel_dates?: string;
   travel_period?: string;
   adults?: string;
@@ -25,7 +35,16 @@ export interface EnquirySubmissionResult {
   error?: string;
 }
 
-const ALLOWED_DESTINATIONS = new Set(["Kerala", "Tamil Nadu", "Not sure yet"]);
+const ALLOWED_DESTINATIONS = new Set([
+  "Kerala",
+  "Tamil Nadu",
+  "Karnataka",
+  "Andhra Pradesh",
+  "Telangana",
+  "Puducherry",
+  "South India",
+  "Not sure yet",
+]);
 const ALLOWED_FORMS = new Set(["single-step", "wizard", "trip-enquiry"]);
 const RATE_LIMIT_KEY = "kairo_last_enquiry_ts";
 const RATE_LIMIT_MS = 15000;

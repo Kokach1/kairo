@@ -15,7 +15,7 @@ import { EnquiryForm } from "@/components/sections/EnquiryForm";
 export const metadata = buildPageMetadata({
   title: `About | ${SITE_CONFIG.brandShown}`,
   description:
-    "Two years of trusted service in cabs and travels from Trivandrum across Kerala and Tamil Nadu. Registered with JTDA Trivandrum.",
+    "Two years of trusted service in cabs and travels from Trivandrum across South India. Registered with JTDA Trivandrum.",
   path: "/about",
 });
 

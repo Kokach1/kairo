@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import {
-  DESTINATIONS,
   ENQUIRY_REASSURANCE,
   HERO_FLOATING_MEDIA,
   HOME_COPY,
@@ -16,7 +15,8 @@ import { SITE_CONFIG } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo";
 import { HeroFullBleed } from "@/components/sections/HeroFullBleed";
 import { DisplayHeadline } from "@/components/sections/DisplayHeadline";
-import { DestinationCards } from "@/components/sections/DestinationCards";
+import { SouthIndiaDestinations } from "@/components/sections/SouthIndiaDestinations";
+import { FleetGallery } from "@/components/sections/FleetGallery";
 import { ServiceIcon } from "@/components/sections/ServiceIcon";
 import { PinnedGallery } from "@/components/sections/PinnedGallery";
 import { ParallaxMontage } from "@/components/sections/ParallaxMontage";
@@ -28,9 +28,9 @@ import { Button } from "@/components/ui/Button";
 import { TravelAgencyJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = buildPageMetadata({
-  title: `${SITE_CONFIG.brandShown} | Tour Packages & Cabs from Trivandrum`,
+  title: `${SITE_CONFIG.brandShown} | Tour Packages & Cabs across South India`,
   description:
-    "Door-to-door cabs, airport pick and drop, pilgrimage trips and tour packages across Kerala and Tamil Nadu from Trivandrum. Price on request.",
+    "Door-to-door cabs, airport pick and drop, pilgrimage trips and tour packages across South India from Trivandrum. Price on request.",
   path: "/",
 });
 
@@ -89,31 +89,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Destinations (Kerala first, Tamil Nadu second) */}
-      <section className="k-section k-bg-alt">
-        <div className="k-container">
-          <div className="k-section-head">
-            <div>
-              <p className="k-eyebrow">{HOME_COPY.destinationsHeading.eyebrow}</p>
-              <Reveal variant="blur">
-                <h2 className="k-h2 mt-3">{HOME_COPY.destinationsHeading.title}</h2>
-              </Reveal>
-            </div>
-            <Button href="/destinations" variant="text" trailingArrow>
-              {HOME_COPY.destinationsHeading.viewAllLabel}
-            </Button>
-          </div>
+      {/* 5. South India Destinations (6 states/UT + Pilgrim & Temple filters) */}
+      <SouthIndiaDestinations
+        eyebrow={HOME_COPY.destinationsHeading.eyebrow}
+        heading={HOME_COPY.destinationsHeading.title}
+      />
 
-          <DestinationCards destinations={DESTINATIONS} />
-        </div>
-      </section>
-
-      {/* 6. Pinned Horizontal Gallery across Kerala & Tamil Nadu */}
+      {/* 6. Pinned Horizontal Gallery across South India */}
       <PinnedGallery
         eyebrow="On the road"
-        heading="Across Kerala and Tamil Nadu"
+        heading="Across South India"
         slides={SOUTH_INDIA_GALLERY}
       />
+
+      {/* 7. Fleet Gallery (real client-supplied vehicle photographs) */}
+      <FleetGallery />
 
       {/* 7. What we do (Six service lines in 3x2 grid with directional stagger) */}
       <section className="k-section k-services-band">

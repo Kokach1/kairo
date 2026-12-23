@@ -23,6 +23,8 @@ export const SITE_CONFIG = {
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/+$/, ""),
   phoneDisplay: process.env.NEXT_PUBLIC_PHONE_DISPLAY || "",
   phoneTel: process.env.NEXT_PUBLIC_PHONE_TEL || "",
+  phoneDisplay2: process.env.NEXT_PUBLIC_PHONE_DISPLAY_2 || "",
+  phoneTel2: process.env.NEXT_PUBLIC_PHONE_TEL_2 || "",
   whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, ""),
   whatsappPrefill:
     "Hello Kairo Tours, I would like to enquire about a cab or tour package. Could you share a quote?",
@@ -50,6 +52,10 @@ export const SITE_CONFIG = {
 
 export function hasPhoneConfig(): boolean {
   return Boolean(SITE_CONFIG.phoneDisplay && SITE_CONFIG.phoneTel);
+}
+
+export function hasPhone2Config(): boolean {
+  return Boolean(SITE_CONFIG.phoneDisplay2 && SITE_CONFIG.phoneTel2);
 }
 
 export function hasWhatsappConfig(): boolean {

@@ -7,6 +7,7 @@ import {
   SITE_CONFIG,
   getGoogleMapsHref,
   hasEmailConfig,
+  hasPhone2Config,
   hasPhoneConfig,
 } from "@/config/site";
 import { DESTINATIONS, SERVICES } from "@/content/data";
@@ -22,6 +23,7 @@ export function Footer() {
   const [showMobileBar, setShowMobileBar] = useState(false);
 
   const phoneReady = hasPhoneConfig();
+  const phone2Ready = hasPhone2Config();
   const emailReady = hasEmailConfig();
 
   // Mobile CTA bar: appears once hero leaves view (or past 320px), hides when footer is in view
@@ -176,7 +178,7 @@ export function Footer() {
                 <Logo variant="footer" />
               </Link>
               <p className="k-footer__brand-copy">
-                Cabs, airport transfers, pilgrimage trips and package tours from Trivandrum across Kerala and Tamil Nadu.
+                Cabs, airport transfers, pilgrimage trips and package tours from Trivandrum across South India.
               </p>
               <p className="k-footer__brand-copy k-footer__brand-copy--muted">
                 {SITE_CONFIG.replyPromise}
@@ -231,10 +233,18 @@ export function Footer() {
               <ul className="k-footer__contact-list">
                 {phoneReady ? (
                   <li>
-                    <a href={`tel:${SITE_CONFIG.phoneTel}`} className="k-footer__contact-link">
-                      <Phone size={15} aria-hidden="true" />
-                      <span>{SITE_CONFIG.phoneDisplay}</span>
-                    </a>
+                    <div className="k-footer__phones">
+                      <a href={`tel:${SITE_CONFIG.phoneTel}`} className="k-footer__contact-link">
+                        <Phone size={15} aria-hidden="true" />
+                        <span>{SITE_CONFIG.phoneDisplay}</span>
+                      </a>
+                      {phone2Ready ? (
+                        <a href={`tel:${SITE_CONFIG.phoneTel2}`} className="k-footer__contact-link">
+                          <Phone size={15} aria-hidden="true" />
+                          <span>{SITE_CONFIG.phoneDisplay2}</span>
+                        </a>
+                      ) : null}
+                    </div>
                   </li>
                 ) : null}
 

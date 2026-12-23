@@ -18,7 +18,7 @@ import {
   TextareaField,
 } from "@/components/ui/FormFields";
 import { Button } from "@/components/ui/Button";
-import { submitEnquiry } from "@/lib/enquiryService";
+import { EnquiryDestinationOption, submitEnquiry } from "@/lib/enquiryService";
 import { trackEnquiryConversion, trackEnquiryStarted } from "@/lib/analytics";
 
 const STORAGE_KEY = "kairo_plan_wizard_v1";
@@ -195,12 +195,11 @@ export function EnquiryWizard() {
       return;
     }
 
-    const destValue: "Kerala" | "Tamil Nadu" | "Not sure yet" =
-      data.destinations.includes("Kerala") && !data.destinations.includes("Tamil Nadu")
-        ? "Kerala"
-        : data.destinations.includes("Tamil Nadu") &&
-            !data.destinations.includes("Kerala")
-          ? "Tamil Nadu"
+    const destValue: EnquiryDestinationOption =
+      data.destinations.length === 1
+        ? (data.destinations[0] as EnquiryDestinationOption)
+        : data.destinations.length > 1
+          ? "South India"
           : "Not sure yet";
 
     const multiDestNote =

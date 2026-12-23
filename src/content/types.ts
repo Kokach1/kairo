@@ -1,5 +1,35 @@
 export type DestinationSlug = "kerala" | "tamil-nadu";
 
+export type SouthIndiaState =
+  | "Kerala"
+  | "Tamil Nadu"
+  | "Karnataka"
+  | "Andhra Pradesh"
+  | "Telangana"
+  | "Puducherry";
+
+export type PlaceCategory = "pilgrim" | "scenic" | "heritage" | "coast";
+
+export interface DestinationPlace {
+  slug: string;
+  name: string;
+  state: SouthIndiaState;
+  category: PlaceCategory;
+  isPilgrim: boolean;
+  description: string;
+  image: ImageAsset;
+  creditId: string;
+}
+
+export interface FleetPhoto {
+  id: string;
+  filename: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export type ServiceSlug =
   | "airport-pick-and-drop"
   | "tour-packages"
@@ -113,7 +143,7 @@ export interface CreditRecord {
   id: string;
   fileName: string;
   photographer: string;
-  sourceName: "Unsplash" | "Pexels" | "Pixabay" | "Client supplied";
+  sourceName: "Unsplash" | "Pexels" | "Pixabay" | "Wikimedia Commons" | "Client supplied";
   sourcePageUrl: string;
   licenceName: string;
   licenceUrl: string;

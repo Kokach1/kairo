@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: SITE_CONFIG.brandShown,
     short_name: SITE_CONFIG.brandShown,
     description:
-      "Cabs, airport transfers, pilgrimage trips and tour packages from Trivandrum across Kerala and Tamil Nadu.",
+      "Cabs, airport transfers, pilgrimage trips and tour packages from Trivandrum across South India.",
     start_url: "/",
     display: "standalone",
     background_color: TOKEN_BG_COLOR,

@@ -14,12 +14,12 @@ import {
   TextareaField,
 } from "@/components/ui/FormFields";
 import { Button } from "@/components/ui/Button";
-import { EnquiryFormName, submitEnquiry } from "@/lib/enquiryService";
+import { EnquiryDestinationOption, EnquiryFormName, submitEnquiry } from "@/lib/enquiryService";
 import { trackEnquiryConversion, trackEnquiryStarted } from "@/lib/analytics";
 
 interface EnquiryFormProps {
   formName?: EnquiryFormName;
-  defaultDestination?: "Kerala" | "Tamil Nadu" | "Not sure yet" | "";
+  defaultDestination?: EnquiryDestinationOption | "";
   tripSlug?: string;
   compact?: boolean;
 }
@@ -29,7 +29,7 @@ interface FormValues {
   countryCode: string;
   phoneNumber: string;
   email: string;
-  destination: "Kerala" | "Tamil Nadu" | "Not sure yet" | "";
+  destination: EnquiryDestinationOption | "";
   travelDate: string;
   adults: string;
   children: string;
@@ -154,8 +154,7 @@ export function EnquiryForm({
       phone: `${values.countryCode} ${values.phoneNumber.trim()}`,
       email: values.email,
       destination:
-        (values.destination as "Kerala" | "Tamil Nadu" | "Not sure yet") ||
-        "Not sure yet",
+        (values.destination as EnquiryDestinationOption) || "Not sure yet",
       travel_dates: values.travelDate,
       adults: values.adults,
       children: values.children,

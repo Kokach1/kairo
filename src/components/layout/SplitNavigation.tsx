@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Phone, X, ArrowRight } from "lucide-react";
-import { SITE_CONFIG, hasPhoneConfig } from "@/config/site";
+import { SITE_CONFIG, hasPhone2Config, hasPhoneConfig } from "@/config/site";
 import { DESTINATIONS, SERVICES } from "@/content/data";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
@@ -27,6 +27,7 @@ export function SplitNavigation() {
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const phoneReady = hasPhoneConfig();
+  const phone2Ready = hasPhone2Config();
 
   // Close panels and drawer on route change
   useEffect(() => {
@@ -282,13 +283,24 @@ export function SplitNavigation() {
           {/* Right Zone: Quiet phone / Talk to us + Primary button */}
           <div className="k-header__right">
             {phoneReady ? (
-              <a
-                href={`tel:${SITE_CONFIG.phoneTel}`}
-                className="k-header__phone k-nav-link"
-              >
-                <Phone size={15} aria-hidden="true" />
-                <span>{SITE_CONFIG.phoneDisplay}</span>
-              </a>
+              <div className="k-header__phones">
+                <a
+                  href={`tel:${SITE_CONFIG.phoneTel}`}
+                  className="k-header__phone k-nav-link"
+                >
+                  <Phone size={15} aria-hidden="true" />
+                  <span>{SITE_CONFIG.phoneDisplay}</span>
+                </a>
+                {phone2Ready ? (
+                  <a
+                    href={`tel:${SITE_CONFIG.phoneTel2}`}
+                    className="k-header__phone k-nav-link"
+                  >
+                    <Phone size={15} aria-hidden="true" />
+                    <span>{SITE_CONFIG.phoneDisplay2}</span>
+                  </a>
+                ) : null}
+              </div>
             ) : (
               <Link href="/contact" className="k-header__phone k-nav-link">
                 Talk to us
@@ -480,6 +492,12 @@ export function SplitNavigation() {
               <a href={`tel:${SITE_CONFIG.phoneTel}`} className="k-drawer__phone">
                 <Phone size={18} aria-hidden="true" />
                 <span>{SITE_CONFIG.phoneDisplay}</span>
+              </a>
+            ) : null}
+            {phone2Ready ? (
+              <a href={`tel:${SITE_CONFIG.phoneTel2}`} className="k-drawer__phone">
+                <Phone size={18} aria-hidden="true" />
+                <span>{SITE_CONFIG.phoneDisplay2}</span>
               </a>
             ) : null}
             <p className="k-small">{SITE_CONFIG.replyPromise}</p>

@@ -47,7 +47,16 @@ service cloud.firestore {
         && request.resource.data.email.size() >= 5
         && request.resource.data.email.size() <= 160
         && request.resource.data.destination is string
-        && request.resource.data.destination in ['Kerala', 'Tamil Nadu', 'Not sure yet']
+        && request.resource.data.destination in [
+          'Kerala',
+          'Tamil Nadu',
+          'Karnataka',
+          'Andhra Pradesh',
+          'Telangana',
+          'Puducherry',
+          'South India',
+          'Not sure yet'
+        ]
         && request.resource.data.form_name is string
         && request.resource.data.form_name in ['single-step', 'wizard', 'trip-enquiry'];
     }
