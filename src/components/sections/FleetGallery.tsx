@@ -2,20 +2,19 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
-import { FLEET_PHOTOS } from "@/content/fleet";
+import { FLEET_FEATURED, FLEET_PHOTOS } from "@/content/fleet";
 import Reveal from "@/components/motion/Reveal";
 
 interface FleetGalleryProps {
   eyebrow?: string;
   heading?: string;
-  lead?: string;
 }
 
 export function FleetGallery({
   eyebrow = "Our fleet",
   heading = "Vehicles from our fleet",
-  lead = "Photographs from our own cabs and Traveller vans. Tap any photo to view it full screen.",
 }: FleetGalleryProps) {
+  const [showAll, setShowAll] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -95,45 +94,91 @@ export function FleetGallery({
                 {heading}
               </h2>
             </Reveal>
-            <p className="k-body mt-3">{lead}</p>
           </div>
-          <p className="k-small k-fleet-count">
-            {total} photos
-          </p>
         </div>
 
         <div className="k-fleet-grid">
-          {FLEET_PHOTOS.map((photo, index) => (
-            <figure key={photo.id} className="k-fleet-card">
-              <button
-                ref={(el) => {
-                  triggerRefs.current[index] = el;
-                }}
-                type="button"
-                className="k-fleet-card__btn"
-                onClick={() => openAt(index)}
-                aria-label={`View fleet photo ${index + 1} of ${total}: ${photo.alt}`}
-              >
-                <span className="k-fleet-card__frame">
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={photo.width}
-                    height={photo.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="k-fleet-card__img"
-                  />
-                  <span className="k-fleet-card__zoom" aria-hidden="true">
-                    <Maximize2 size={16} />
-                  </span>
-                </span>
-              </button>
-              <figcaption className="k-fleet-card__caption">
-                {photo.alt}
-              </figcaption>
-            </figure>
-          ))}
+          {showAll
+            ? FLEET_PHOTOS.map((photo, index) => (
+                <div key={photo.id} className="k-fleet-card">
+                  <button
+                    ref={(el) => {
+                      triggerRefs.current[index] = el;
+                    }}
+                    type="button"
+                    className="k-fleet-card__btn"
+                    onClick={() => openAt(index)}
+                    aria-label={`View fleet photo ${index + 1} of ${total}`}
+                  >
+                    <span className="k-fleet-card__frame">
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                        loading="lazy"
+                        decoding="async"
+                        className="k-fleet-card__img"
+                        style={{ objectPosition: photo.objectPosition }}
+                      />
+                      <span className="k-fleet-card__zoom" aria-hidden="true">
+                        <Maximize2 size={16} />
+                      </span>
+                    </span>
+                  </button>
+                </div>
+              ))
+            : FLEET_FEATURED.map((item) => (
+                <div key={item.id} className="k-fleet-card">
+                  <button
+                    ref={(el) => {
+                      triggerRefs.current[item.fullPhotoIndex] = el;
+                    }}
+                    type="button"
+                    className="k-fleet-card__btn"
+                    onClick={() => openAt(item.fullPhotoIndex)}
+                    aria-label={`View ${item.segment} photo`}
+                  >
+                    <span className="k-fleet-card__frame">
+                      <picture className="k-fleet-card__picture">
+                        <source
+                          media="(max-width: 767px)"
+                          type="image/webp"
+                          srcSet={item.mobileWebp}
+                        />
+                        <source
+                          media="(max-width: 767px)"
+                          type="image/jpeg"
+                          srcSet={item.mobileJpg}
+                        />
+                        <source type="image/webp" srcSet={item.desktopWebp} />
+                        <img
+                          src={item.desktopJpg}
+                          alt={item.alt}
+                          width={960}
+                          height={720}
+                          loading="lazy"
+                          decoding="async"
+                          className="k-fleet-card__img"
+                        />
+                      </picture>
+                      <span className="k-fleet-card__zoom" aria-hidden="true">
+                        <Maximize2 size={16} />
+                      </span>
+                    </span>
+                  </button>
+                </div>
+              ))}
+        </div>
+
+        <div className="k-fleet-actions">
+          <button
+            type="button"
+            className="k-btn k-btn--secondary k-btn--md"
+            onClick={() => setShowAll((prev) => !prev)}
+          >
+            {showAll ? "Show fewer photos" : `View all ${total} photos`}
+          </button>
         </div>
       </div>
 
@@ -191,8 +236,6 @@ export function FleetGallery({
                 <ChevronRight size={24} aria-hidden="true" />
               </button>
             </div>
-
-            <p className="k-lightbox__caption">{activePhoto.alt}</p>
           </div>
         </div>
       ) : null}

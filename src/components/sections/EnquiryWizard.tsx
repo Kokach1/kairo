@@ -302,7 +302,7 @@ export function EnquiryWizard() {
         <p className="k-lead mt-4">
           {stage === 1
             ? "Share where and when you would like to travel."
-            : `${SITE_CONFIG.replyPromise} No payment online.`}
+            : SITE_CONFIG.replyPromise}
         </p>
       </div>
 

@@ -95,9 +95,6 @@ export function SouthIndiaDestinations({
                   sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"
                   imgClassName="k-si-card__img"
                 />
-                {place.isPilgrim ? (
-                  <span className="k-si-card__badge">Pilgrim &amp; Temple</span>
-                ) : null}
               </div>
 
               <div className="k-si-card__body">

@@ -341,6 +341,7 @@ main {
 }
 
 .k-header__inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -357,6 +358,9 @@ main {
   display: flex;
   align-items: center;
   min-width: 0;
+  transition:
+    transform var(--kairo-dur-base) var(--kairo-ease-in-out-expo),
+    opacity var(--kairo-dur-base) var(--kairo-ease-standard);
 }
 
 .k-header__left {
@@ -374,6 +378,56 @@ main {
   align-items: center;
   justify-content: center;
   padding-inline: var(--kairo-space-3);
+  transition:
+    top var(--kairo-dur-base) var(--kairo-ease-in-out-expo),
+    transform var(--kairo-dur-base) var(--kairo-ease-in-out-expo),
+    background-color var(--kairo-dur-base) var(--kairo-ease-standard),
+    border-color var(--kairo-dur-base) var(--kairo-ease-standard),
+    box-shadow var(--kairo-dur-base) var(--kairo-ease-standard),
+    padding var(--kairo-dur-base) var(--kairo-ease-standard);
+}
+
+@media (max-width: 767px) {
+  .k-header__center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding-inline: var(--kairo-space-2);
+    border: var(--kairo-border-width) solid transparent;
+    border-top: 0;
+    border-radius: 0 0 var(--kairo-radius-lg) var(--kairo-radius-lg);
+    background-color: transparent;
+    z-index: 2;
+  }
+
+  .k-header.is-hidden {
+    transform: none;
+    background-color: transparent;
+    border-bottom-color: transparent;
+    pointer-events: none;
+  }
+
+  .k-header.is-hidden .k-header__left,
+  .k-header.is-hidden .k-header__right {
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .k-header.is-hidden .k-header__center {
+    top: 0;
+    transform: translate(-50%, 0);
+    background-color: var(--kairo-surface);
+    border-color: var(--kairo-border);
+    box-shadow: var(--kairo-shadow-md);
+    padding: var(--kairo-space-1) var(--kairo-space-4) var(--kairo-space-2);
+    pointer-events: auto;
+  }
+
+  .k-header.is-hidden .k-header__logo-link {
+    padding: var(--kairo-space-1);
+  }
 }
 
 .k-header__logo-link {
@@ -3514,6 +3568,24 @@ main {
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .k-fleet-card__frame {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.k-fleet-card__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.k-fleet-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--kairo-space-6);
 }
 
 .k-fleet-card__img {

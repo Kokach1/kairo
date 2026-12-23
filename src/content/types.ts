@@ -51,7 +51,7 @@ export interface ImageAsset {
   alt: string;
   width: number;
   height: number;
-  ratio: "16:9" | "4:5" | "3:2";
+  ratio: "16:9" | "4:5" | "3:2" | "9:16";
   objectPosition?: string;
 }
 

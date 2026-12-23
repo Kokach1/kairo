@@ -1,8 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
-  ENQUIRY_REASSURANCE,
   HERO_FLOATING_MEDIA,
   HOME_COPY,
   HOME_MONTAGE_MEDIA,
@@ -44,11 +43,11 @@ const HERO_DESKTOP_IMAGE = {
 };
 
 const HERO_MOBILE_IMAGE = {
-  basePath: "/images/hero/home-hero-kerala-backwaters-4x5",
-  alt: "Traditional houseboat resting beside green coconut palms on Kerala backwaters in daylight",
+  basePath: "/images/hero/home-hero-mobile-munnar-9x16",
+  alt: "Green tea-covered hills and curving mountain road in Kerala daylight",
   width: 1080,
-  height: 1350,
-  ratio: "4:5" as const,
+  height: 1920,
+  ratio: "9:16" as const,
   objectPosition: "center center",
 };
 
@@ -189,15 +188,6 @@ export default function HomePage() {
             <p className="k-eyebrow k-on-dark">{HOME_COPY.closing.eyebrow}</p>
             <h2 className="k-display-l mt-3">{HOME_COPY.closing.title}</h2>
             <p className="k-lead mt-4">{HOME_COPY.closing.body}</p>
-
-            <ul className="k-reassurance-list">
-              {ENQUIRY_REASSURANCE.map((item) => (
-                <li key={item}>
-                  <Check size={18} aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
           </Reveal>
 
           <div className="k-closing-card">

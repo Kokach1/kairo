@@ -58,8 +58,17 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
+          media="(min-width: 768px)"
           href="/images/hero/home-hero-kerala-backwaters-16x9-1440.avif"
           imageSrcSet="/images/hero/home-hero-kerala-backwaters-16x9-480.avif 480w, /images/hero/home-hero-kerala-backwaters-16x9-960.avif 960w, /images/hero/home-hero-kerala-backwaters-16x9-1440.avif 1440w, /images/hero/home-hero-kerala-backwaters-16x9-2400.avif 2400w"
+          imageSizes="100vw"
+        />
+        <link
+          rel="preload"
+          as="image"
+          media="(max-width: 767px)"
+          href="/images/hero/home-hero-mobile-munnar-9x16-750.avif"
+          imageSrcSet="/images/hero/home-hero-mobile-munnar-9x16-480.avif 480w, /images/hero/home-hero-mobile-munnar-9x16-750.avif 750w, /images/hero/home-hero-mobile-munnar-9x16-1080.avif 1080w"
           imageSizes="100vw"
         />
       </head>

@@ -1,8 +1,6 @@
 import React from "react";
-import { Check } from "lucide-react";
 import {
   ABOUT_PARAGRAPHS,
-  ENQUIRY_REASSURANCE,
   STATS,
 } from "@/content/data";
 import { SITE_CONFIG } from "@/config/site";
@@ -115,14 +113,6 @@ export default function AboutPage() {
             <p className="k-lead mt-4">
               Tell us where you need to go and when.
             </p>
-            <ul className="k-reassurance-list">
-              {ENQUIRY_REASSURANCE.map((item) => (
-                <li key={item}>
-                  <Check size={18} aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
           </Reveal>
 
           <div className="k-closing-card">

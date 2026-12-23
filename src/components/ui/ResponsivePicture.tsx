@@ -33,7 +33,11 @@ export function ResponsivePicture({
     ws.map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");
 
   const mobileWidths =
-    mobileAsset?.ratio === "4:5" ? [375, 750, 1080] : [480, 960];
+    mobileAsset?.ratio === "9:16"
+      ? [480, 750, 1080]
+      : mobileAsset?.ratio === "4:5"
+        ? [375, 750, 1080]
+        : [480, 960];
 
   return (
     <picture className={className}>
