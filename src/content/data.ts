@@ -755,6 +755,118 @@ export const DESTINATIONS: Destination[] = [
     seoDescription:
       "Enquire for Tamil Nadu pilgrimage trips, group tours and personalised cab packages from Trivandrum with Kairo Tours. Price on request.",
   },
+  {
+    slug: "karnataka",
+    name: "Karnataka",
+    order: 3,
+    shortLine:
+      "Heritage palaces, hill towns, pilgrimage shrines and road tours across Karnataka.",
+    heroImage: {
+      basePath: "/images/destinations/south-india/mysore",
+      alt: "Red-domed facade and gardens of Mysore Palace in Karnataka",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+      objectPosition: "center center",
+    },
+    cardImage: {
+      basePath: "/images/destinations/south-india/mysore",
+      alt: "Red-domed facade and gardens of Mysore Palace in Karnataka",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+      objectPosition: "center center",
+    },
+    intro:
+      "We run cab travel, family holidays, group tours and temple visits across Karnataka—including Mysore Palace, Hampi, Coorg, Udupi and Dharmasthala.",
+    seoTitle: "Karnataka Tours & Temple Trips | Kairo Tours",
+    seoDescription:
+      "Enquire for Karnataka tour packages, cabs and pilgrimage trips including Mysore, Hampi, Coorg, Udupi and Dharmasthala. Price on request.",
+  },
+  {
+    slug: "andhra-pradesh",
+    name: "Andhra Pradesh",
+    order: 4,
+    shortLine:
+      "Pilgrimage travel to Tirumala, coastal drives and hill routes across Andhra Pradesh.",
+    heroImage: {
+      basePath: "/images/destinations/south-india/tirumala",
+      alt: "White gopuram and golden vimana of Tirumala Venkateswara Temple below green hills in Andhra Pradesh",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+      objectPosition: "center center",
+    },
+    cardImage: {
+      basePath: "/images/destinations/south-india/tirumala",
+      alt: "White gopuram and golden vimana of Tirumala Venkateswara Temple below green hills in Andhra Pradesh",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+      objectPosition: "center center",
+    },
+    intro:
+      "From Tirumala pilgrimage journeys to Visakhapatnam and Araku Valley, we arrange straightforward road travel across Andhra Pradesh.",
+    seoTitle: "Andhra Pradesh Tours & Tirumala Trips | Kairo Tours",
+    seoDescription:
+      "Enquire for Andhra Pradesh pilgrimage trips and road tours including Tirumala, Visakhapatnam and Araku Valley. Price on request.",
+  },
+  {
+    slug: "telangana",
+    name: "Telangana",
+    order: 5,
+    shortLine:
+      "Historic forts, temple towns and family tours across Telangana.",
+    heroImage: {
+      basePath: "/images/destinations/south-india/charminar",
+      alt: "Arches and minarets of Charminar under clear afternoon sky in Hyderabad, Telangana",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+      objectPosition: "center center",
+    },
+    cardImage: {
+      basePath: "/images/destinations/south-india/charminar",
+      alt: "Arches and minarets of Charminar under clear afternoon sky in Hyderabad, Telangana",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+      objectPosition: "center center",
+    },
+    intro:
+      "We plan road journeys across Telangana covering Hyderabad, Charminar, Golconda Fort, Warangal and Yadadri with clear upfront quotes.",
+    seoTitle: "Telangana Tours & Temple Trips | Kairo Tours",
+    seoDescription:
+      "Enquire for Telangana tours and pilgrimage trips including Hyderabad, Golconda Fort, Warangal and Yadadri. Price on request.",
+  },
+  {
+    slug: "puducherry",
+    name: "Puducherry",
+    order: 6,
+    shortLine:
+      "Coastal drives, colonial streets and relaxed breaks in Puducherry.",
+    heroImage: {
+      basePath: "/images/destinations/south-india/puducherry-white-town",
+      alt: "Yellow-and-white colonial street facade framed by green foliage in White Town, Puducherry",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+      objectPosition: "center center",
+    },
+    cardImage: {
+      basePath: "/images/destinations/south-india/puducherry-white-town",
+      alt: "Yellow-and-white colonial street facade framed by green foliage in White Town, Puducherry",
+      width: 1200,
+      height: 1500,
+      ratio: "4:5",
+      objectPosition: "center center",
+    },
+    intro:
+      "Enjoy relaxed coastal and heritage travel to White Town and the Promenade Coast of Puducherry with clean cabs and experienced drivers.",
+    seoTitle: "Puducherry Tours & Cab Services | Kairo Tours",
+    seoDescription:
+      "Enquire for Puducherry road trips and cab services including White Town and the Promenade Coast. Price on request.",
+  },
 ];
 
 /**

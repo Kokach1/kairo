@@ -611,15 +611,15 @@ main {
 }
 
 .k-mega-panel__col {
-  min-width: 240px;
+  min-width: 360px;
 }
 
 .k-mega-panel__list {
   list-style: none;
   margin: var(--kairo-space-4) 0 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--kairo-space-2);
 }
 
@@ -627,13 +627,15 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--kairo-space-2);
   padding: var(--kairo-space-3) var(--kairo-space-4);
   border-radius: var(--kairo-radius-md);
   font-family: var(--kairo-font-display);
-  font-size: var(--kairo-text-h3);
+  font-size: var(--kairo-text-h4);
   font-weight: var(--kairo-weight-semibold);
   color: var(--kairo-text);
   text-decoration: none;
+  white-space: nowrap;
   transition: background-color var(--kairo-dur-fast) var(--kairo-ease-standard);
 }
 

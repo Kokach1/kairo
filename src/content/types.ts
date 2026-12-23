@@ -1,4 +1,10 @@
-export type DestinationSlug = "kerala" | "tamil-nadu";
+export type DestinationSlug =
+  | "kerala"
+  | "tamil-nadu"
+  | "karnataka"
+  | "andhra-pradesh"
+  | "telangana"
+  | "puducherry";
 
 export type SouthIndiaState =
   | "Kerala"
